@@ -69,6 +69,8 @@ Asakusaユーザに必須の環境変数を設定します。
  * JAVA_HOME: JDKインストールディレクトリパス
  * HADOOP_HOME: Hadoopのインストールディレクトリパス
  * ASAKUSA_HOME: Asakusa Frameworkランタイムモジュールのインストールディレクトリパス（任意）
+ * ASAKUSA_MODELGEN_JDBC: モデルジェネレータが使用するDB設定ファイル （以下例の値をそのまま指定して下さい）
+ * ASAKUSA_TESTTOOLS_CONF: テストツールが使用するDB設定ファイル（以下例の値をそのまま指定して下さい）
 
 また、Mavenのインストールディレクトリ/bin にPATHを通しておきます。  
 Asakusaユーザの$HOME/.bash_profileの設定例は以下の通りです。
@@ -78,6 +80,10 @@ Asakusaユーザの$HOME/.bash_profileの設定例は以下の通りです。
     export HADOOP_HOME
     ASAKUSA_HOME=$HOME/asakusa
     export ASAKUSA_HOME
+    ASAKUSA_MODELGEN_JDBC=$ASAKUSA_HOME/bulkloader/conf/asakusa-jdbc.properties
+    export ASAKUSA_MODELGEN_JDBC
+    ASAKUSA_TESTTOOLS_CONF=$ASAKUSA_HOME/bulkloader/conf/asakusa-jdbc.properties
+    export ASAKUSA_TESTTOOLS_CONF
     
     PATH=$JAVA_HOME/bin:$PATH:$HADOOP_HOME/bin:/opt/apache-maven-3.0.3/bin
     export PATH
