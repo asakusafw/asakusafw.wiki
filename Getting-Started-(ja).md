@@ -76,12 +76,13 @@ Asakusaユーザに必須の環境変数を設定します。
      * $ASAKUSA_HOME/bulkloader/conf/bulkloader-conf-db.properties
        * import.extractor-shell-name=($HOMEからの相対パス)
        * export.extractor-shell-name=($HOMEからの相対パス)
- * ASAKUSA_MODELGEN_JDBC: モデルジェネレータが使用するDB設定ファイル
+ * NS_MODELGEN_JDBC: モデルジェネレータが使用するDB設定ファイル
    * 「$ASAKUSA_HOME/bulkloader/conf/asakusa-jdbc.properties」 を指定します
- * ASAKUSA_TESTTOOLS_CONF: テストツールが使用するDB設定ファイル
+ * NS_TESTTOOLS_CONF: テストツールが使用するDB設定ファイル
    * 「$ASAKUSA_HOME/bulkloader/conf/asakusa-jdbc.properties」 を指定します
 
 また、Mavenのインストールディレクトリ/bin にPATHを通しておきます。  
+
 Asakusaユーザの$HOME/.bash_profileの設定例は以下の通りです。
     JAVA_HOME=/usr/java/default
     export JAVA_HOME
@@ -89,13 +90,19 @@ Asakusaユーザの$HOME/.bash_profileの設定例は以下の通りです。
     export HADOOP_HOME
     ASAKUSA_HOME=$HOME/asakusa
     export ASAKUSA_HOME
-    ASAKUSA_MODELGEN_JDBC=$ASAKUSA_HOME/bulkloader/conf/asakusa-jdbc.properties
-    export ASAKUSA_MODELGEN_JDBC
-    ASAKUSA_TESTTOOLS_CONF=$ASAKUSA_HOME/bulkloader/conf/asakusa-jdbc.properties
-    export ASAKUSA_TESTTOOLS_CONF
-    
+    NS_MODELGEN_JDBC=$ASAKUSA_HOME/bulkloader/conf/asakusa-jdbc.properties
+    export NS_MODELGEN_JDBC
+    NS_TESTTOOLS_CONF=$ASAKUSA_HOME/bulkloader/conf/asakusa-jdbc.properties
+    export NS_TESTTOOLS_CONF
+
     PATH=$JAVA_HOME/bin:$PATH:$HADOOP_HOME/bin:/opt/apache-maven-3.0.3/bin
     export PATH
+
+設定した環境変数を適用します。
+    $ source ~/.bash_profile
+
+開発環境にEclipse等のIDE環境を使う場合は、上記の環境変数が適用されたシェルから起動してください。  
+IDEをデスクトップから起動する場合は一旦ログアウトし、再ログインしてからIDEを起動してください。
 
 ## Asakusa Frameworkのセットアップと実行
 ### アプリケーション開発用プロジェクト作成
