@@ -51,13 +51,15 @@ MySQLのインストールとJDBCドライバの取得についてはMySQLの次
  * [http://dev.mysql.com/doc/refman/5.1/ja/linux-rpm.html](http://dev.mysql.com/doc/refman/5.1/ja/linux-rpm.html)
  * [http://downloads.mysql.com/archives.php?p=mysql-connector-java-5.1&v=5.1.13](http://downloads.mysql.com/archives.php?p=mysql-connector-java-5.1&v=5.1.13)
 
-MySQLのインストールが完了したら、Asakusa Frameworkの開発に使用するMySQLユーザを作成します。
+MySQLのインストールが完了したら、Asakusa Frameworkの開発に使用するMySQLユーザとデータベースを作成します。  
+後述するMavenアーキタイプから生成するアプリケーション開発用プロジェクトでは、  
+デフォルトのデータベース名とユーザ名、パスワードはそれぞれ「asakusa」を使用します。
     $ mysql -u root
     > GRANT ALL PRIVILEGES ON *.* TO 'asakusa'@'localhost' IDENTIFIED BY 'asakusa' WITH GRANT OPTION;
     > GRANT ALL PRIVILEGES ON *.* TO 'asakusa'@'%'IDENTIFIED BY 'asakusa' WITH GRANT OPTION;
+    > CREATE DATABASE asakusa;
 
-また、開発に使用するデータベースを作成します。ここではasakusaとします。このデータベースは、modelgenによるモデルクラス生成ならびに単体テストで使用します。asakusaのexampleならびにアーキタイプから生成するプロジェクトでは、src/main/sql配下の.sqlを実行するため、ここでは特にオブジェクトは作成しません。
-    > create database asakusa;
+このデータベースは、モデルジェネレータによるモデルクラス生成、およびテストドライバを使ったテスト時に使用します。  
 ### Mavenのインストール
 開発環境にMavenをインストールします。  
 Asakusa Framwworkが動作検証を行っているバージョンは以下の通りです。
