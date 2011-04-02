@@ -54,7 +54,7 @@ MySQLのインストールが完了したら、Asakusa Frameworkの開発に使�
     > GRANT ALL PRIVILEGES ON *.* TO 'asakusa'@'localhost' IDENTIFIED BY 'asakusa' WITH GRANT OPTION;
     > GRANT ALL PRIVILEGES ON *.* TO 'asakusa'@'%'IDENTIFIED BY 'asakusa' WITH GRANT OPTION;
 
-また、開発に使用するデータベースを作成します。ここではasakusaとします。このデータベースは、modelgenによるモデルクラス生成ならびに単体テストで使用します。
+また、開発に使用するデータベースを作成します。ここではasakusaとします。このデータベースは、modelgenによるモデルクラス生成ならびに単体テストで使用します。asakusaのexampleならびにアーキタイプから生成するプロジェクトでは、src/main/sql配下の.sqlを実行するため、ここでは特にオブジェクトは作成しません。
     > create database asakusa;
 ### Mavenのインストール
 開発環境にMavenをインストールします。  
