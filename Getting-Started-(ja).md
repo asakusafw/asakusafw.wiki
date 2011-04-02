@@ -163,6 +163,10 @@ IDEにEclipseを使う場合は、Mavenからeclipse用の
 定義ファイルを生成した上で、EclipseからプロジェクトをImportします。
     $ mvn eclipse:eclipse
 
+Eclipseを新規に用意する場合は、Eclipseにクラスパス変数M2_REPOを設定してください。  
+Eclipseのワークスペースが $HOME/workspace にある場合は以下のように実行します。
+    $ mvn -Declipse.workspace=$HOME/workspace eclipse:add-maven-repo
+
 ## プロジェクト構成
 アーキタイプ「asakusa-archetype-batchapp」から生成された  
 Asakusaのプロジェクト構成は以下の通りです。
