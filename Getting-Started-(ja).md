@@ -106,6 +106,12 @@ Asakusaユーザの$HOME/.bash_profileの設定例は以下の通りです。
 開発環境にEclipse等のIDE環境を使う場合は、上記の環境変数が適用されたシェルから起動してください。  
 IDEをデスクトップから起動する場合は一旦ログアウトし、再ログインしてからIDEを起動してください。
 
+### MavenローカルリポジトリにJDBCドライバを追加
+MavenローカルリポジトリにJDBCドライバを追加します。  
+ダウンロードしたMySQLのJDBCドライバのファイルをカレントディレクトリに置いて以下のコマンドを実行します。
+    $ mvn install:install-file -DgroupId=mysql -DartifactId=mysql-connector-java \
+       -Dversion=5.1.13 -Dpackaging=jar -Dfile=mysql-connector-java-5.1.13-bin.jar
+
 ## Asakusa Frameworkのセットアップと実行
 ### アプリケーション開発用プロジェクト作成
 MavenのアーキタイプからAsakusa Frameworkアプリケーション開発用のプロジェクトを作成します。
