@@ -1,4 +1,4 @@
-# Getting Started (ja) - Draft
+# Getting Started (ja)
 
  * Asakusa Frameworの開発環境を準備します。
  * Asakusa Frameworkを使って最初のバッチアプリケーションを作成し、実行してみます。
