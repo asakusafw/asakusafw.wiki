@@ -23,10 +23,11 @@ Asakusa Framwworkが動作検証を行っている仮想環境は以下の通り
 Asakusa Frameworkによる開発を行うためのOSユーザを作成します。  
 以下の説明ではOSユーザ「asakusa」を使用することを想定し、「Asakusaユーザ」と記します。
 
-Asakusaユーザ作成後、sshをパスフレーズ無しで実行出来るよう設定します。以下設定例です。  
-    $ ssh-keygen -t dsa -P '' -f ~/.ssh/id_dsa 
-    $ cat ~/.ssh/id_dsa.pub >> ~/.ssh/authorized_keys
-
+Asakusaユーザ作成後、sshをパスフレーズ無しで実行出来るよう設定します。以下設定例です。 
+```sh 
+$ ssh-keygen -t dsa -P '' -f ~/.ssh/id_dsa 
+$ cat ~/.ssh/id_dsa.pub >> ~/.ssh/authorized_keys
+```
 ### Java/Hadoopのインストール
 開発環境にJDKとHadoopをインストールします。  
 Asakusa Framwworkが動作検証を行っているバージョンは以下の通りです。
@@ -54,11 +55,12 @@ MySQLのインストールとJDBCドライバの取得についてはMySQLの次
 MySQLのインストールが完了したら、Asakusa Frameworkの開発に使用するMySQLユーザとデータベースを作成します。  
 後述するMavenアーキタイプから生成するアプリケーション開発用プロジェクトでは、  
 デフォルトのデータベース名とユーザ名、パスワードはそれぞれ「asakusa」を使用します。
-    $ mysql -u root
-    > GRANT ALL PRIVILEGES ON *.* TO 'asakusa'@'localhost' IDENTIFIED BY 'asakusa' WITH GRANT OPTION;
-    > GRANT ALL PRIVILEGES ON *.* TO 'asakusa'@'%'IDENTIFIED BY 'asakusa' WITH GRANT OPTION;
-    > CREATE DATABASE asakusa;
-
+```sh
+$ mysql -u root
+> GRANT ALL PRIVILEGES ON *.* TO 'asakusa'@'localhost' IDENTIFIED BY 'asakusa' WITH GRANT OPTION;
+> GRANT ALL PRIVILEGES ON *.* TO 'asakusa'@'%'IDENTIFIED BY 'asakusa' WITH GRANT OPTION;
+> CREATE DATABASE asakusa;
+```
 このデータベースは、モデルジェネレータによるモデルクラス生成、およびテストドライバを使ったテスト時に使用します。  
 ### Mavenのインストール
 開発環境にMavenをインストールします。  
@@ -88,84 +90,96 @@ Asakusaユーザに必須の環境変数を設定します。
 また、Mavenのインストールディレクトリ/bin にPATHを通しておきます。  
 
 Asakusaユーザの$HOME/.bash_profileの設定例は以下の通りです。
-    JAVA_HOME=/usr/java/default
-    export JAVA_HOME
-    HADOOP_HOME=/usr/lib/hadoop
-    export HADOOP_HOME
-    ASAKUSA_HOME=$HOME/asakusa
-    export ASAKUSA_HOME
-    NS_MODELGEN_JDBC=$ASAKUSA_HOME/bulkloader/conf/asakusa-jdbc.properties
-    export NS_MODELGEN_JDBC
-    NS_TESTTOOLS_CONF=$ASAKUSA_HOME/bulkloader/conf/asakusa-jdbc.properties
-    export NS_TESTTOOLS_CONF
+```sh
+JAVA_HOME=/usr/java/default
+export JAVA_HOME
+HADOOP_HOME=/usr/lib/hadoop
+export HADOOP_HOME
+ASAKUSA_HOME=$HOME/asakusa
+export ASAKUSA_HOME
+NS_MODELGEN_JDBC=$ASAKUSA_HOME/bulkloader/conf/asakusa-jdbc.properties
+export NS_MODELGEN_JDBC
+NS_TESTTOOLS_CONF=$ASAKUSA_HOME/bulkloader/conf/asakusa-jdbc.properties
+export NS_TESTTOOLS_CONF
 
-    PATH=$JAVA_HOME/bin:$PATH:$HADOOP_HOME/bin:/opt/apache-maven-3.0.3/bin
-    export PATH
-
+PATH=$JAVA_HOME/bin:$PATH:$HADOOP_HOME/bin:/opt/apache-maven-3.0.3/bin
+export PATH
+```
 設定した環境変数を適用します。
-    $ source ~/.bash_profile
-
+```sh
+$ source ~/.bash_profile
+```
 開発環境にEclipse等のIDE環境を使う場合は、上記の環境変数が適用されたシェルから起動してください。  
 IDEをデスクトップから起動する場合は一旦ログアウトし、再ログインしてからIDEを起動してください。
 
 ### MavenローカルリポジトリにJDBCドライバを追加
 MavenローカルリポジトリにJDBCドライバを追加します。  
 ダウンロードしたMySQLのJDBCドライバのファイルをカレントディレクトリに置いて以下のコマンドを実行します。
-    $ mvn install:install-file -DgroupId=mysql -DartifactId=mysql-connector-java \
-       -Dversion=5.1.13 -Dpackaging=jar -Dfile=mysql-connector-java-5.1.13-bin.jar
+```sh
+$ mvn install:install-file -DgroupId=mysql -DartifactId=mysql-connector-java \
+   -Dversion=5.1.13 -Dpackaging=jar -Dfile=mysql-connector-java-5.1.13-bin.jar
+```
 
 ## Asakusa Frameworkのセットアップと実行
 ### アプリケーション開発用プロジェクト作成
 MavenのアーキタイプからAsakusa Frameworkアプリケーション開発用のプロジェクトを作成します。
-    $ mvn archetype:generate -DarchetypeCatalog=http://asakusafw.s3.amazonaws.com/maven/archetype-catalog.xml
-    ...
-    Choose archetype:
-    1: http://asakusafw.s3.amazonaws.com/maven/archetype-catalog.xml -> asakusa-archetype-batchapp (-)
-    Choose a number: : ※1を入力
-    ...
-    Choose version: 
-    1: 0.1.0
-    2: 0.1.1-SNAPSHOT
-    Choose a number: 2: ※1を入力
-    ...
-    Define value for property 'groupId': : example ※任意の値を入力
-    Define value for property 'artifactId': : batchapp ※任意の値を入力
-    Define value for property 'version':  1.0-SNAPSHOT ※任意の値を入力
-    Define value for property 'package':  example ※任意の値を入力
-    ...
-    Y: : Yを入力
+```sh
+$ mvn archetype:generate -DarchetypeCatalog=http://asakusafw.s3.amazonaws.com/maven/archetype-catalog.xml
+...
+Choose archetype:
+1: http://asakusafw.s3.amazonaws.com/maven/archetype-catalog.xml -> asakusa-archetype-batchapp (-)
+Choose a number: : ※1を入力
+...
+Choose version: 
+1: 0.1.0
+2: 0.1.1-SNAPSHOT
+Choose a number: 2: ※1を入力
+...
+Define value for property 'groupId': : example ※任意の値を入力
+Define value for property 'artifactId': : batchapp ※任意の値を入力
+Define value for property 'version':  1.0-SNAPSHOT ※任意の値を入力
+Define value for property 'package':  example ※任意の値を入力
+...
+Y: : Yを入力
+```
 以下ではプロジェクト「batchapp」を作成したものとします。
+
 ### 開発環境用のAsakusa Frameworkをインストール
 アーキタイプから作成したプロジェクトに含まれるAsakusa Frameworkをインストールします。  
 正常にインストールされると、Antの「BUILD SUCCESS」のログが出力されます。
-    $ cd batchapp
-    $ mvn assembly:single antrun:run
-    ...
-    [INFO] ------------------------------------------------------------------------
-    [INFO] BUILD SUCCESS
-    [INFO] ------------------------------------------------------------------------
-    ...
+```sh
+$ cd batchapp
+$ mvn assembly:single antrun:run
+...
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+...
+```
 ### サンプルアプリケーションのテストと実行
 アーキタイプから作成したプロジェクトに含まれるサンプルアプリケーションを実行します。  
 正常にサンプルアプリケーションが実行されると、Junitのテストが3件成功し、  
 Antの「BUILD SUCCESS」のログが出力されます。
+```sh
+$ mvn clean test
+...
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
 
-    $ mvn clean test
-    ...
-    Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
-    
-    [INFO] ------------------------------------------------------------------------
-    [INFO] BUILD SUCCESS
-    [INFO] ------------------------------------------------------------------------
-
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+```
 ### Eclipse用のプロジェクト定義ファイル作成
 IDEにEclipseを使う場合は、Mavenからeclipse用の  
 定義ファイルを生成した上で、EclipseからプロジェクトをImportします。
-    $ mvn eclipse:eclipse
-
+```sh
+$ mvn eclipse:eclipse
+```
 Eclipseを新規に用意する場合は、Eclipseにクラスパス変数M2_REPOを設定してください。  
 Eclipseのワークスペースが $HOME/workspace にある場合は以下のように実行します。
-    $ mvn -Declipse.workspace=$HOME/workspace eclipse:add-maven-repo
+```sh
+$ mvn -Declipse.workspace=$HOME/workspace eclipse:add-maven-repo
+```
 
 ## プロジェクト構成
 アーキタイプ「asakusa-archetype-batchapp」から生成された  
