@@ -36,9 +36,11 @@ Asakusa Framwworkが動作検証を行っているバージョンは以下の通
  * Hadoop: Cloudera CDH3 Beta4
 
 CDH3のインストールについてはClouderaの次のサイト等を参考にしてください。  
-AsakusaユーザからスタンドアロンモードでHadoopのサンプルジョブが正常に実行出来ることを確認してください。
 
  * [https://wiki.cloudera.com/display/DOC/CDH3+Installation](https://wiki.cloudera.com/display/DOC/CDH3+Installation)
+
+AsakusaユーザからスタンドアロンモードでHadoopのサンプルジョブが正常に実行出来ることを確認してください。  
+以降の作業ではスタンドアロンモードを使用するため、分散モードになっている場合はスタンドアロンモードに切り替えて下さい。
 
 ### MySQLのインストールとユーザ作成
 開発環境にMySQLをインストールします。また、MySQLのサイトからMySQL用のJDBCドライバを取得します。  
@@ -61,7 +63,11 @@ $ mysql -u root
 > GRANT ALL PRIVILEGES ON *.* TO 'asakusa'@'%'IDENTIFIED BY 'asakusa' WITH GRANT OPTION;
 > CREATE DATABASE asakusa;
 ```
-このデータベースは、モデルジェネレータによるモデルクラス生成、およびテストドライバを使ったテスト時に使用します。  
+
+このデータベースは、モデルジェネレータによるモデルクラス生成、およびテストドライバを使ったテスト時に使用します。
+
+**注意：このデータベースはモデルジェネレータの実行毎に再作成(DROP DATABASE/CREATE DATABASE）が行われるので、開発以外の目的では使用しないでください**。
+
 ### Mavenのインストール
 開発環境にMavenをインストールします。  
 Asakusa Framwworkが動作検証を行っているバージョンは以下の通りです。
@@ -105,10 +111,12 @@ export NS_TESTTOOLS_CONF
 PATH=$JAVA_HOME/bin:$PATH:$HADOOP_HOME/bin:/opt/apache-maven-3.0.3/bin
 export PATH
 ```
+
 設定した環境変数を適用します。
 ```sh
 $ source ~/.bash_profile
 ```
+
 開発環境にEclipse等のIDE環境を使う場合は、上記の環境変数が適用されたシェルから起動してください。  
 IDEをデスクトップから起動する場合は一旦ログアウトし、再ログインしてからIDEを起動してください。
 
@@ -142,6 +150,7 @@ Define value for property 'package':  example ※任意の値を入力
 ...
 Y: : Yを入力
 ```
+
 以下ではプロジェクト「batchapp」を作成したものとします。
 
 ### 開発環境用のAsakusa Frameworkをインストール
@@ -156,6 +165,7 @@ $ mvn assembly:single antrun:run
 [INFO] ------------------------------------------------------------------------
 ...
 ```
+
 ### サンプルアプリケーションのテストと実行
 アーキタイプから作成したプロジェクトに含まれるサンプルアプリケーションを実行します。  
 正常にサンプルアプリケーションが実行されると、Junitのテストが3件成功し、  
@@ -169,12 +179,14 @@ Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
 ```
+
 ### Eclipse用のプロジェクト定義ファイル作成
 IDEにEclipseを使う場合は、Mavenからeclipse用の  
 定義ファイルを生成した上で、EclipseからプロジェクトをImportします。
 ```sh
 $ mvn eclipse:eclipse
 ```
+
 Eclipseを新規に用意する場合は、Eclipseにクラスパス変数M2_REPOを設定してください。  
 Eclipseのワークスペースが $HOME/workspace にある場合は以下のように実行します。
 ```sh
