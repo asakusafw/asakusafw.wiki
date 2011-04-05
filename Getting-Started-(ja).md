@@ -1,62 +1,54 @@
+
 # Getting Started (ja)
 
- * Asakusa Frameworの開発環境を準備します。
- * Asakusa Frameworkを使って最初のバッチアプリケーションを作成し、実行してみます。
+* Asakusa Frameworの開発環境を準備します。
+* Asakusa Frameworkを使って最初のバッチアプリケーションを作成し、実行してみます。
 
 ## 開発環境の準備
+Asakusa Frameworkを開発環境を用意します。なお、インストールする各ソフトウェアの対応バージョンについては[[Target Platform (ja)]]を参照してください。
+
 ### Linuxデスクトップ環境の準備
 Asakusa Framwworkを開発するためのLinuxデスクトップ環境（以下開発環境）を用意します。  
-開発環境にsshが入っていない場合はインストールしておいてください。  
-
-Asakusa Framwworkが動作検証を行っているLinuxのディストリビューション/バージョンは以下の通りです。  
-
- * CentOS: 5.5
+開発環境にはsshが必要なため、sshが入っていない場合はインストールしてください。
 
 なお、仮想環境を使用してLinuxデスクトップ環境を準備することもできます。  
 Asakusa Framwworkが動作検証を行っている仮想環境は以下の通りです。
 
- * VMWare Player 3.1.3 (Windows)
- * VMWare Fusion 3.1.2 (MacOS)
- * VMWare Server 2.0.2 (Linux)
+* VMWare Player 3.1.3 (Windows)
+* VMWare Fusion 3.1.2 (MacOS)
+* VMWare Server 2.0.2 (Linux)
 
 ### OSユーザの環境変数設定
 Asakusa Frameworkによる開発を行うためのOSユーザを作成します。  
 以下の説明ではOSユーザ「asakusa」を使用することを想定し、「Asakusaユーザ」と記します。
 
-Asakusaユーザ作成後、sshをパスフレーズ無しで実行出来るよう設定します。以下設定例です。 
+Asakusaユーザ作成後、sshをパスフレーズ無しで実行出来るよう設定します。以下設定例です。
+
 ```sh 
 $ ssh-keygen -t dsa -P '' -f ~/.ssh/id_dsa 
 $ cat ~/.ssh/id_dsa.pub >> ~/.ssh/authorized_keys
 ```
+
 ### Java/Hadoopのインストール
 開発環境にJDKとHadoopをインストールします。  
-Asakusa Framwworkが動作検証を行っているバージョンは以下の通りです。
 
- * Java: JDK 1.6.0.22
- * Hadoop: Cloudera CDH3 Beta4
+CDH3のインストールについてはClouderaの次のサイト等を参考にしてください。
 
-CDH3のインストールについてはClouderaの次のサイト等を参考にしてください。  
-
- * [https://wiki.cloudera.com/display/DOC/CDH3+Installation](https://wiki.cloudera.com/display/DOC/CDH3+Installation)
+* [https://wiki.cloudera.com/display/DOC/CDH3+Installation](https://wiki.cloudera.com/display/DOC/CDH3+Installation)
 
 AsakusaユーザからスタンドアロンモードでHadoopのサンプルジョブが正常に実行出来ることを確認してください。  
 以降の作業ではスタンドアロンモードを使用するため、分散モードになっている場合はスタンドアロンモードに切り替えて下さい。
 
 ### MySQLのインストールとユーザ作成
-開発環境にMySQLをインストールします。また、MySQLのサイトからMySQL用のJDBCドライバを取得します。  
-Asakusa Framwworkが動作検証を行っているバージョンは以下の通りです。  
-
- * MySQL: MySQL Server 5.1.53
- * JDBC: 5.1.13 (pom.xmlでバージョン指定しています）
+開発環境にMySQLをインストールします。また、MySQLのサイトからMySQL用のJDBCドライバを取得します。
 
 MySQLのインストールとJDBCドライバの取得についてはMySQLの次のサイト等を参考にして下さい。
 
- * [http://dev.mysql.com/doc/refman/5.1/ja/linux-rpm.html](http://dev.mysql.com/doc/refman/5.1/ja/linux-rpm.html)
- * [http://downloads.mysql.com/archives.php?p=mysql-connector-java-5.1&v=5.1.13](http://downloads.mysql.com/archives.php?p=mysql-connector-java-5.1&v=5.1.13)
+* [http://dev.mysql.com/doc/refman/5.1/ja/linux-rpm.html](http://dev.mysql.com/doc/refman/5.1/ja/linux-rpm.html)
+* [http://downloads.mysql.com/archives.php?p=mysql-connector-java-5.1&v=5.1.13](http://downloads.mysql.com/archives.php?p=mysql-connector-java-5.1&v=5.1.13)
 
 MySQLのインストールが完了したら、Asakusa Frameworkの開発に使用するMySQLユーザとデータベースを作成します。  
-後述するMavenアーキタイプから生成するアプリケーション開発用プロジェクトでは、  
-デフォルトのデータベース名とユーザ名、パスワードはそれぞれ「asakusa」を使用します。
+後述するMavenアーキタイプから生成するアプリケーション開発用プロジェクトでは、デフォルトのデータベース名とユーザ名、パスワードはそれぞれ「asakusa」を使用します。
 ```sh
 $ mysql -u root
 > GRANT ALL PRIVILEGES ON *.* TO 'asakusa'@'localhost' IDENTIFIED BY 'asakusa' WITH GRANT OPTION;
@@ -69,33 +61,31 @@ $ mysql -u root
 **注意：このデータベースはモデルジェネレータの実行毎に再作成(DROP DATABASE/CREATE DATABASE）が行われるので、開発以外の目的では使用しないでください**。
 
 ### Mavenのインストール
-開発環境にMavenをインストールします。  
-Asakusa Framwworkが動作検証を行っているバージョンは以下の通りです。
- 
- * Maven: 3.0.3
+開発環境にMavenをインストールします。
 
 MavenのインストールについてはMySQLの次のサイト等を参考にして下さい。
 
- * [http://maven.apache.org/users/index.html](http://maven.apache.org/users/index.html)
+* [http://maven.apache.org/users/index.html](http://maven.apache.org/users/index.html)
 
 ### Asakusaユーザの環境変数設定
 Asakusaユーザに必須の環境変数を設定します。
 
- * JAVA_HOME: JDKインストールディレクトリパス
- * HADOOP_HOME: Hadoopのインストールディレクトリパス
- * ASAKUSA_HOME: Asakusa Frameworkランタイムモジュールのインストールディレクトリパス
-   * 「$HOME/asakusa」を推奨。$HOME/asakusa 以外にした場合、以下の設定ファイルも合わせて変更が必要です。
-     * $ASAKUSA_HOME/bulkloader/conf/bulkloader-conf-db.properties
-       * import.extractor-shell-name=($HOMEからの相対パス)
-       * export.extractor-shell-name=($HOMEからの相対パス)
- * NS_MODELGEN_JDBC: モデルジェネレータが使用するDB設定ファイル
-   * 「$ASAKUSA_HOME/bulkloader/conf/asakusa-jdbc.properties」 を指定します
- * NS_TESTTOOLS_CONF: テストツールが使用するDB設定ファイル
-   * 「$ASAKUSA_HOME/bulkloader/conf/asakusa-jdbc.properties」 を指定します
+* JAVA_HOME: JDKインストールディレクトリパス
+* HADOOP_HOME: Hadoopのインストールディレクトリパス
+* ASAKUSA_HOME: Asakusa Frameworkランタイムモジュールのインストールディレクトリパス
+  * 「$HOME/asakusa」を推奨。$HOME/asakusa 以外にした場合、以下の設定ファイルも合わせて変更が必要です。
+    * $ASAKUSA_HOME/bulkloader/conf/bulkloader-conf-db.properties
+      * import.extractor-shell-name=($HOMEからの相対パス)
+      * export.extractor-shell-name=($HOMEからの相対パス)
+* NS_MODELGEN_JDBC: モデルジェネレータが使用するDB設定ファイル
+  * 「$ASAKUSA_HOME/bulkloader/conf/asakusa-jdbc.properties」 を指定します
+* NS_TESTTOOLS_CONF: テストツールが使用するDB設定ファイル
+  * 「$ASAKUSA_HOME/bulkloader/conf/asakusa-jdbc.properties」 を指定します
 
 また、Mavenのインストールディレクトリ/bin にPATHを通しておきます。  
 
 Asakusaユーザの$HOME/.bash_profileの設定例は以下の通りです。
+
 ```sh
 JAVA_HOME=/usr/java/default
 export JAVA_HOME
