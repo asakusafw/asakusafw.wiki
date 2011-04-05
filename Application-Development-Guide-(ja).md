@@ -1330,7 +1330,7 @@ $ mvn clean package
 
 ビルドに成功すると、以下のディレクトリにバッチコンパイル結果のアーカイブファイルが生成されます。
 
-* <プロジェクトのルート>/target/zip/${artifactid}-batchapps-${version}.jar
+* <プロジェクトのルート>/target/${artifactid}-batchapps-${version}.jar
   * ${artifactid}-batchapps-${version}.jarはAsakusaのアプリケーションを動作させるHadoopクラスター上でjarを展開して配置します。詳しくは「[[Deployment Guide]]」を参照して下さい。
   * ${artifactid}-batchapps-${version}.jarにはEclipseプロジェクト上に存在するすべてのBatchクラスに関連するモジュール一式が含まれます。アーカイブに含まれるバッチIDと同名のディレクトリ配下のbin以下には、バッチ動作確認用のシェルスクリプト「experimental.sh」が生成されます。experimental.shを実行するとバッチに含まれるジョブフローが全て実行されます。
     * このシェルスクリプトは事前/事後にデータベースに対する操作を行わないので、必要に応じてシェルスクリプト実行前にバッチ処理対象データをデータベースに登録して下さい。
