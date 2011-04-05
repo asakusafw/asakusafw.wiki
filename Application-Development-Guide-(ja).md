@@ -1,4 +1,4 @@
-#Application Development Guide - Draft
+#Application Development Guide (ja) - Draft
 
 #目次
 * [1. この文書について](#chapter_1)
