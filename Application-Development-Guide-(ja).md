@@ -1,3 +1,4 @@
+
 #Application Development Guide (ja) - Draft
 
 #目次
@@ -730,10 +731,10 @@ ASAKUSA_MODELGEN_PACKAGEにはモデルクラスのパッケージ名、exec.arg
 `FlowPartTestDriver()`|テストドライバを生成します。<br>引数なしのコンストラクタは、テストで使用するテストデータ定義シートを、以下の場所から取得します。<br><プロジェクトのルート>/src/main/data/excel/<テストクラス名（パッケージ部分除く）>/<テストメソッド名>
 `FlowPartTestDriver(List<File> testDataFileList)`|テストドライバを生成します。<br>Fileクラスのリストを指定するコンストラクタは、テストで使用するテストデータ定義シートのパスを個別に指定することができます。
 `void runTest(FlowDescription flowDescription)`|引数で指定したフロー部品を使ってテストを実行します。
-`<T> In<T> createIn(String tableName)`|フロー部品の入力となる、データモデルクラスに対応するテーブル名を指定します。
-`<T> In<T> createIn(String tableName, excelFileName)`|フロー部品の入力オブジェクトを生成します。フロー部品の入力に同一モデル（テーブル）が複数存在する場合には、第2に引数に入力となるテストデータ定義シートを指定します。
-`<T> Out<T> createOut(String tableName)`|フロー部品の出力となる、データモデルクラスに対応するテーブル名を指定します。
-`<T> Out<T> createOut(String tableName, excelFileName)`|フロー部品の出力となる、データモデルクラスに対応するテーブル名を指定します。フロー部品の出力に同一モデル（テーブル）が複数存在する場合には、第2に引数に期待値を定義したテストデータ定義シートを指定します。なお、このメソッドを使用する場合、期待値用のテストデータ定義シートは入力用のテストデータ定義シートのサブディレクトリに配置する必要があります。
+`<T> In<T> createIn(Class<?> modelType)`|フロー部品の入力となる、データモデルクラスを指定します。<br>なお引数にString型(テーブル名)をとる同名のメソッドも存在しますが、こちらのメソッドの使用を推奨します。
+`<T> In<T> createIn(Class<?> modelType, excelFileName)`|フロー部品の入力オブジェクトを生成します。フロー部品の入力に同一モデル（テーブル）が複数存在する場合には、第2に引数に入力となるテストデータ定義シートを指定します。
+`<T> Out<T> createOut(Class<?> modelType)`|フロー部品の出力となる、データモデルクラスを指定します。<br>なお引数にString型(テーブル名)をとる同名のメソッドも存在しますが、こちらのメソッドの使用を推奨します。
+`<T> Out<T> createOut(Class<?> modelType, excelFileName)`|フロー部品の出力となる、データモデルクラスに対応するテーブル名を指定します。フロー部品の出力に同一モデル（テーブル）が複数存在する場合には、第2に引数に期待値を定義したテストデータ定義シートを指定します。なお、このメソッドを使用する場合、期待値用のテストデータ定義シートは入力用のテストデータ定義シートのサブディレクトリに配置する必要があります。
 
 ###5.6.2.2. フロー部品用テストクラスの例
 フロー部品用テストクラス（テストメソッド）の例を以下に示します。
@@ -748,8 +749,8 @@ public class ExFlowPartTest {
     public void testExample() throws Throwable {
 
         FlowPartTestDriver driver = new FlowPartTestDriver();
-        In<Ex1> in = driver.createIn("EX1");
-        Out<Ex1> out = driver.createOut("EX1");
+        In<Ex1> in = driver.createIn(Ex1.class);
+        Out<Ex1> out = driver.createOut(Ex1.class);
 
         FlowDescription flowDesc = new ExFlowPart(in, out);
 
@@ -1079,6 +1080,7 @@ public class SecondaryImporterExample extends SecondaryImporterDescription {
 ```
 
 以下は補助インポータを利用する場合の注意点です。
+
 * 補助インポータでないインポータのターゲットは、ジョブフロー中で1種類までです
   * 「DbImporterDescription」を使う場合、「getTargetName()」はジョブフロー中で全て同じものにしてください
 * エクスポータのターゲットは、通常のインポータと同じターゲットにしてください
@@ -1787,7 +1789,7 @@ Logging.Level.DEBUG|DEBUG|ビルドオプション(7.4.1)「enableDebugLogging�
 各種テスト時にデバッグログを表示するには、「FlowPartTestDriver[^89](#ft_89)」「JobFlowTestDriver[^90](#ft_90)」「BatchTestDriver[^91](#ft_91)」に定義された「setDebug()」メソッドの引数にtrueを指定します。
 
 ###9.4.3. フローDSLのコンパイル結果をグラフ化する
-フローDSLのコンパイルによって、どのような実行計画に基づくMapReduceプログラムが生成されたかを確認するため、AshigelコンパイラはDSLのコンパイル時にGraphviz用の以下のdotファイルを生成し、ジョブフロー毎のjarファイルに格納します。
+フローDSLのコンパイルによって、どのような実行計画に基づくMapReduceプログラムが生成されたかを確認するため、AshigelコンパイラはDSLのコンパイル時にGraphviz(<http://www.graphviz.org/>)用の以下のdotファイルを生成し、ジョブフロー毎のjarファイルに格納します。
 
 ファイル名|説明
 -|-
