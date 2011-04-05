@@ -14,7 +14,7 @@
 #<a name="chapter_2"></a>2. HadoopクラスターとDBサーバの準備
 Asakusa Framework本体とバッチアプリケーションをデプロイするためのHadoopクラスターを用意します。また、Asakusa ThunderGate（以下「ThnderGate」）がデータの入出力を行う対象とするDBサーバ「以下「DBサーバ」を用意します。
 
-Asakusa Frameworkのデプロイを行う前に、HadoopクラスターとDBサーバに対して次の環境構築が行われていることを確認してください。各ソフトウェアの対応バージョンについては[[Target Platform]]を参照してください。
+Asakusa Frameworkのデプロイを行う前に、HadoopクラスターとDBサーバに対して次の環境構築が行われていることを確認してください。各ソフトウェアの対応バージョンについては[[Target Platform (ja)]]を参照してください。
 
 ##2.1. Hadoopクラスターの環境構築
 Hadoopクラスターに対して以下の環境構築を実施し、動作確認を行ってください。
