@@ -1,4 +1,4 @@
-#Target Platform
+#Target Platform (ja)
 Asakusa Frameworkの対応プラットフォームは以下の通りです。
 
 種類|名称|バージョン
