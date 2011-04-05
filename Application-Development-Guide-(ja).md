@@ -1,4 +1,4 @@
-#Asakusa Application Development Guide - Draft
+#Application Development Guide - Draft
 
 #目次
 * [1. この文書について](#chapter_1)
