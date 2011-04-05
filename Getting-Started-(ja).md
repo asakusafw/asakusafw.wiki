@@ -1,4 +1,3 @@
-
 # Getting Started (ja)
 
 * Asakusa Frameworの開発環境を準備します。
@@ -34,7 +33,7 @@ $ cat ~/.ssh/id_dsa.pub >> ~/.ssh/authorized_keys
 
 CDH3のインストールについてはClouderaの次のサイト等を参考にしてください。
 
-* [https://wiki.cloudera.com/display/DOC/CDH3+Installation](https://wiki.cloudera.com/display/DOC/CDH3+Installation)
+* <https://wiki.cloudera.com/display/DOC/CDH3+Installation>
 
 AsakusaユーザからスタンドアロンモードでHadoopのサンプルジョブが正常に実行出来ることを確認してください。  
 以降の作業ではスタンドアロンモードを使用するため、分散モードになっている場合はスタンドアロンモードに切り替えて下さい。
@@ -44,8 +43,8 @@ AsakusaユーザからスタンドアロンモードでHadoopのサンプルジ�
 
 MySQLのインストールとJDBCドライバの取得についてはMySQLの次のサイト等を参考にして下さい。
 
-* [http://dev.mysql.com/doc/refman/5.1/ja/linux-rpm.html](http://dev.mysql.com/doc/refman/5.1/ja/linux-rpm.html)
-* [http://downloads.mysql.com/archives.php?p=mysql-connector-java-5.1&v=5.1.13](http://downloads.mysql.com/archives.php?p=mysql-connector-java-5.1&v=5.1.13)
+* <http://dev.mysql.com/doc/refman/5.1/ja/linux-rpm.html>
+* <http://downloads.mysql.com/archives.php?p=mysql-connector-java-5.1&v=5.1.13>
 
 MySQLのインストールが完了したら、Asakusa Frameworkの開発に使用するMySQLユーザとデータベースを作成します。  
 後述するMavenアーキタイプから生成するアプリケーション開発用プロジェクトでは、デフォルトのデータベース名とユーザ名、パスワードはそれぞれ「asakusa」を使用します。
@@ -53,7 +52,7 @@ MySQLのインストールが完了したら、Asakusa Frameworkの開発に使�
 $ mysql -u root
 > GRANT ALL PRIVILEGES ON *.* TO 'asakusa'@'localhost' IDENTIFIED BY 'asakusa' WITH GRANT OPTION;
 > GRANT ALL PRIVILEGES ON *.* TO 'asakusa'@'%'IDENTIFIED BY 'asakusa' WITH GRANT OPTION;
-> CREATE DATABASE asakusa;
+> CREATE DATABASE asakusa DEFAULT CHARACTER SET utf8;
 ```
 
 このデータベースは、モデルジェネレータによるモデルクラス生成、およびテストドライバを使ったテスト時に使用します。
@@ -65,7 +64,7 @@ $ mysql -u root
 
 MavenのインストールについてはMySQLの次のサイト等を参考にして下さい。
 
-* [http://maven.apache.org/users/index.html](http://maven.apache.org/users/index.html)
+* <http://maven.apache.org/users/index.html>
 
 ### Asakusaユーザの環境変数設定
 Asakusaユーザに必須の環境変数を設定します。
