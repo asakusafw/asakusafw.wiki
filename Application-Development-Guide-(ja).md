@@ -64,7 +64,7 @@ Asakusa Frameworkは、MySQLに登録したテーブルやビューの情報を�
 <tr><td>DATETIME</td><td>DateTime<a href=#ft_3>[^3]</a></td><td>DateTimeOption</td><td>フレームワーク独自の日付時刻型</td></tr>
 <tr><td>TIMESTAMP</td><td>DateTime</td><td>DateTimeOption</td><td>〃</td></tr>
 <tr><td>CHAR</td><td>Text</td><td>StringOption</td><td>Hadoop組み込みの型 (org.apache.hadoop.io.Text)</td></tr>
-<tr><td>VARCHAR</td><td>Text[^2](#ft_2)</td><td>StringOption</td><td>〃</td></tr>
+<tr><td>VARCHAR</td><td>Text</td><td>StringOption</td><td>〃</td></tr>
 </tbody>
 </table>
 
