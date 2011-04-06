@@ -1,4 +1,5 @@
-#Deployment Guide (ja) - Draft
+
+#Deployment Guide (ja)
 
 #目次
 * [1. この文書について](#chapter_1)
@@ -12,9 +13,11 @@
 本文書は、Asakusa FrameworkとバッチアプリケーションをHadoopクラスター上にデプロイする手順について解説します。
 
 #<a name="chapter_2"></a>2. HadoopクラスターとDBサーバの準備
-Asakusa Framework本体とバッチアプリケーションをデプロイするためのHadoopクラスターを用意します。また、Asakusa ThunderGate（以下「ThunderGate」）がデータの入出力を行う対象とするDBサーバ「以下「DBサーバ」を用意します。
+Asakusa Framework本体とバッチアプリケーションをデプロイするためのHadoopクラスターを用意します。また、Asakusa ThunderGate（以下「ThunderGate」）がデータの入出力を行う対象とするDBサーバを用意します。このDBサーバを本資料では「データベースノード」とよびます。
 
-Asakusa Frameworkのデプロイを行う前に、HadoopクラスターとDBサーバに対して次の環境構築が行われていることを確認してください。各ソフトウェアの対応バージョンについては[[Target Platform (ja)]]を参照してください。
+Hadoopクラスターのいずれかのサーバ（通常マスターノード）に、ThunderGateのコンポーネントのうち「Extractor」「Collector」と呼ばれる、DFS(HDFS)に対する入出力処理を行うコンポーネントをインストールします。「Extractor」「Collector」をインストールするサーバを本資料では「Hadoopクライアントノード」とよびます。
+
+Asakusa Frameworkのデプロイを行う前に、Hadoopクラスターとデータベースノードに対して次の環境構築が行われていることを確認してください。なお、各ソフトウェアの対応バージョンについては[[Target Platform (ja)]]を参照してください。
 
 ##2.1. Hadoopクラスターの環境構築
 Hadoopクラスターに対して以下の環境構築を実施し、動作確認を行ってください。
@@ -23,12 +26,12 @@ Hadoopクラスターに対して以下の環境構築を実施し、動作確�
 * Hadoopのインストールを行い、完全分散モードの設定を行う。。
 * ASAKUSA_USERから完全分散モードでHadoopのサンプルジョブを実行し、正常に動作することを確認する。
  
-##2.2. DBサーバ
-DBサーバに対して以下の環境構築を実施し、動作確認を行ってください。
+##2.2. データベースノード
+データベースノードに対して以下の環境構築を実施し、動作確認を行ってください。
 
-* Asakusa管理用のOSユーザ(以下ASAKUSA_USER)を作成する。HadoopクラスターとDBサーバのASAKUSA_USERは同一ユーザ名で作成してください。
+* Asakusa管理用のOSユーザ(以下ASAKUSA_USER)を作成する。HadoopクラスターとデータベースノードのASAKUSA_USERは同一ユーザ名で作成してください。
 * MySQL Serverのインストールと動作確認を行う。
-* DBサーバのASAKUSA_USERからHadoopマスタノードのASAKUSA_USERに対してパスフレーズ無しでsshの実行を可能とする。
+* データベースノードのASAKUSA_USERからHadoopクライアントノードのASAKUSA_USERに対してパスフレーズ無しでsshの実行を可能とする。
 
 #<a name="chapter_3"></a>3. デプロイに使用するファイル
 Asakusa Framework本体とバッチアプリケーションのデプロイ作業を行うにあたって、以下のファイルを用意します。
@@ -62,7 +65,7 @@ $ mvn clean install -Dmaven.test.skip=true
 ```
 
 ###3.1.3. Asakusa Frameworkのデプロイアーカイブ生成
-アーカイブに含まれるプロジェクト「asakusa-distribution」のpom.xmlのpom.xmlに対してassebmbly:singleゴールを実行し、Hadoopクラスターにデプロイするアーカイブファイルを作成します。
+アーカイブに含まれるプロジェクト「asakusa-distribution」のpom.xmlに対してassebmbly:singleゴールを実行し、Hadoopクラスターにデプロイするアーカイブファイルを作成します。
 
 以下の例に沿ってビルドを実施して下さい。「BUILD SUCCESS」が出力されることを確認してください。
 ```sh
@@ -79,9 +82,9 @@ $ mvn clean assembly:single
 「asakusa-distribution」のtagetディレクトリ配下に、以下のファイルが作成されていることを確認します。
 
 * 1.asakusa-distribution-${version}-prod-hc.tar.gz
-    * Hadoopクラスターのマスタノードに展開するアーカイブ。
+    * HadoopクラスターのHadoopクライアントノードに展開するアーカイブ。
 * 2.asakusa-distribution-${version}-prod-db.tar.gz
-    * DBサーバに展開するアーカイブ。
+    * データベースノードに展開するアーカイブ。
 
 また、targetディレクトリには以下のファイルも作成されますが本資料による手順では使用しません。
 
@@ -99,15 +102,15 @@ $ mvn clean assembly:single
 * 2.アプリケーション共通ライブラリ
     * バッチアプリケーションで使用する共通ライブラリ（Hadoopによって提供されているライブラリ以外のもの、例えばApache Commons Lang等）が必要な場合はそのjarファイルを用意します。
 * 3.アプリケーション用テーブルDDL
-    * アプリケーションの初期セットアップに使用するDDL。DBサーバ上のDBMSに適用する。
+    * アプリケーションの初期セットアップに使用するDDL。データベースノード上のDBMSに適用する。
 
 #<a name="chapter_4"></a>4. Asakusa Frameworkのデプロイ
-Asakusa FrameworkをHadoppクラスターとDBサーバにデプロイします。
+Asakusa FrameworkをHadoppクラスターとデータベースノードにデプロイします。
 
 **なお、本資料中の以降の手順は、指定がない限り「ASAKUSA_USER」で実施してください。**
 
-##4.1. HadoopマスターノードへAsakusa Frameworkをデプロイ
-Hadoopのマスターノード上にAsakusa Frameworkをデプロイします。
+##4.1. HadoopクライアントノードへAsakusa Frameworkをデプロイ
+Hadoopのクライアントノード上にAsakusa Frameworkをデプロイします。
 
 1. ASAKUSA_USERの~/.bash_profileに環境変数HADOOP_HOME, ASAKUSA_HOMEを追加します。
 ```sh
@@ -121,7 +124,7 @@ export HADOOP_HOME=/usr/lib/hadoop
 $ source ~/.bash_profile
 ```
 
-3. ASAKUSA_HOMEディレクトリを作成し、ASAKUSA_HOME配下にHadoopマスターノード用アーカイブ「asakusa-distribution-${version}-prod-hc.tar.gz」を解凍します。解凍後、ASAKUSA_HOME配下の*.shに実行権限を追加します。
+3. ASAKUSA_HOMEディレクトリを作成し、ASAKUSA_HOME配下にHadoopクライアントノード用アーカイブ「asakusa-distribution-${version}-prod-hc.tar.gz」を解凍します。解凍後、ASAKUSA_HOME配下の*.shに実行権限を追加します。
 ```sh
 $ mkdir $ASAKUSA_HOME
 $ mv asakusa-distribution-*-prod-hc.tar.gz $ASAKUSA_HOME
@@ -156,8 +159,8 @@ hdfs-protocol-host=hdfs://(MASTERNODE_HOSTNAME):8020
 $ mkdir $ASAKUSA_HOME/logs
 ```
 
-##4.2. DBサーバへAsakusa Frameworkをデプロイ
-DBサーバ上にAsakusa Frameworkをデプロイします。
+##4.2. データベースノードへAsakusa Frameworkをデプロイ
+データベースノード上にAsakusa Frameworkをデプロイします。
 
 1. ASAKUSA_USERの~/.bash_profileに環境変数ASAKUSA_HOMEを追加します。
 ```sh
@@ -169,7 +172,7 @@ export ASAKUSA_HOME=$HOME/asakusa
 $ source ~/.bash_profile
 ```
 
-3. ASAKUSA_HOMEディレクトリを作成し、ASAKUSA_HOME配下にDBサーバ用アーカイブ「asakusa-distribution-${version}-prod-db.tar.gz」を解凍します。解凍後、ASAKUSA_HOME配下の*.shに実行権限を追加します。
+3. ASAKUSA_HOMEディレクトリを作成し、ASAKUSA_HOME配下にデータベースノード用アーカイブ「asakusa-distribution-${version}-prod-db.tar.gz」を解凍します。解凍後、ASAKUSA_HOME配下の*.shに実行権限を追加します。
 ```sh
 $ mkdir $ASAKUSA_HOME
 $ mv asakusa-distribution-*-prod-db.tar.gz $ASAKUSA_HOME
@@ -200,10 +203,10 @@ import.extractor-shell-name=asakusa/bulkloader/bin/extractor.sh
 export.tsv-create-dir=/var/tmp/asakusa/exporter
 export.collector-shell-name=asakusa/bulkloader/bin/collector.sh
 ```
-    * 「hadoop-cluster.host」にマスターノードの$HADOOP_HOME/masters ファイルの値を指定します
+    * 「hadoop-cluster.host」にHadoopクライアントノードのホスト名を指定します
     * 「hadoop-cluster.user」にASAKUSA_USERの値を指定します。
     * 「import.tsv-create-dir」「export.tsv-create-dir」に任意のディレクトリパスを指定します。注意点は手順9を参照してください。
-    * 「import.extractor-shell-name」「export.collector-shell-name」はマスターノードの$ASAKUSA_HOMEを「$HOME/asakusa」以外に指定した場合のみ変更が必要です。
+    * 「import.extractor-shell-name」「export.collector-shell-name」はHadoopクライアントノードの$ASAKUSA_HOMEを「$HOME/asakusa」以外に指定した場合のみ変更が必要です。
         * extractor.sh/collector.shのパスを絶対パス、もしくは$HOMEからの相対パスで指定します。
 
 7. Hadoopバルクローダ用ログ設定ファイルを編集します。$ASAKUSA_HOME/bulkloader/conf/log4j.xmlを編集し、任意のログディレクトリを指定します。
@@ -226,7 +229,7 @@ Asakusa Frameworkが提供するアプリケーション開発用アーキタイ
 本章の実施は任意ですが、Asakusa Frameworkが正常にデプロイ出来ていることを確認するため、実施することを推奨します。  
 なお本章の手順を実施する場合、本番環境用のアプリケーションプロジェクトとは別にアーキタイプからプロジェクトを作成し、サンプルアプリケーションのみが存在する状態でバッチコンパイルしたものをデプロイすることを推奨します。
 
-##5.1. Hadoopマスターノードへサンプルアプリケーションをデプロイ
+##5.1. Hadoopクライアントノードへサンプルアプリケーションをデプロイ
 
 1. サンプルアプリケーションのアプリケーションファイルを「$ASAKUSA_HOME/batchapps」配下に配置します。以下はサンプルプロジェクト「batchapp」上でバッチコンパイルしたjarファイルを$HOME/workに配置した状態でアプリケーションをデプロイする例です。
 ```sh
@@ -243,7 +246,7 @@ $ jar -xf batchapp-batchapps-*.jar
 * batchapp-{version}.jar：デプロイ対象ファイルではありません。
 * **batchapp-batchapps-{version}.jar**：デプロイ対象ファイルです。
 
-##5.2. DBサーバへサンプルアプリケーションをデプロイ
+##5.2. データベースノードへサンプルアプリケーションをデプロイ
 
 1. サンプルアプリケーションのアプリケーションファイルを「$ASAKUSA_HOME/batchapps」配下に配置します。Hadoopクラスターへデプロイしたファイルと同じファイルを同様の手順で配置します。
 ```sh
@@ -316,7 +319,7 @@ $ cd $ASAKUSA_HOME/bulkloader/sql
 $ mysql -u asakusa -pasakusa -D asakusa < create_table.sql 
 $ mysql -u asakusa -pasakusa -D asakusa < insert_import_table_lock.sql
 ```
-**※DBサーバとHadoopマスタノードが同一ホストである場合は、以降の手順（手順5～手順8）は実施しないでください。**
+**※データベースノードとHadoopクライアントノードが同一ホストである場合は、以降の手順（手順5～手順8）は実施しないでください。**
 
 5. experimental.sh用hadoop_job_run用SSHブリッジスクリプト（$ASAKUSA_HOME/experimental/bin/hadoop_job_run_ssh_bridge.sh）をコピーする。
 ```sh
@@ -328,7 +331,7 @@ $ cp $ASAKUSA_HOME/experimental/bin/hadoop_job_run_ssh_bridge.sh \
 ```sh
 REMOTE_HADOOP_JOB_RUN_SH=$ASAKUSA_HOME/experimental/bin/hadoop_job_run.sh
 SSHPATH=/usr/bin/ssh
-HCHOST=(MASTERNODE_HOSTNAME) <= マスターノードの$HADOOP_HOME/masters ファイルの値を指定します
+HCHOST=(MASTERNODE_HOSTNAME) <= Hadoopクライアントノードのホスト名を指定します
 HCUSER=(ASAKUSA_USER)
 ```
 
@@ -356,7 +359,7 @@ $ sh $ASAKUSA_HOME/batchapps/ex/bin/experimental.sh
 #<a name="chapter_6"></a>6. 開発環境で作成したバッチアプリケーションのデプロイと動作確認
 開発環境で作成したバッチアプリケーションのデプロイと動作確認を行います。基本的には「5. サンプルアプリケーションのデプロイと動作確認」と同様の手順でデプロイしますが、一部アプリケーション毎に固有の手順があるため以下手順を確認し、デプロイ作業を実施してください。
 
-##6.1. Hadoopマスターノードへバッチアプリケーションをデプロイ
+##6.1. Hadoopクライアントノードへバッチアプリケーションをデプロイ
 
 1. バッチアプリケーションのアプリケーションファイルを「$ASAKUSA_HOME/batchapps」配下に配置します。以下はバッチアプリケーションプロジェクト「abcapp」上でバッチコンパイルしたjarファイルを$HOME/workに配置した状態でアプリケーションをデプロイする例です。
 ```sh
@@ -379,7 +382,7 @@ $ cp commons-lang-2.6.jar $ASAKUSA_HOME/ext/lib
 * **abcapp-batchapps-{version}.jar**：デプロイ対象ファイルです。
 
 
-##6.2. DBサーバへバッチアプリケーションをデプロイ
+##6.2. データベースノードへバッチアプリケーションをデプロイ
 
 1. バッチアプリケーションのアプリケーションファイルを「$ASAKUSA_HOME/batchapps」配下に配置します。Hadoopクラスターへデプロイしたファイルと同じファイルを同様の手順で配置します。
 ```sh
@@ -428,7 +431,7 @@ $ mysql -u asakusa -pasakusa -D asakusa < create_table.sql
 $ mysql -u appuser -pappuser -D appdb < insert_import_table_lock.sql
 ```
 
-8. **※「5.サンプルアプリケーションのデプロイと動作確認」を実施していない、かつDBサーバとHadoopマスタノードが異なるホストである場合のみ：**「5.サンプルアプリケーションのデプロイと動作確認」の手順5～手順8を実施し、experimental.sh用SSHブリッジスクリプトを用意します。
+8. **※「5.サンプルアプリケーションのデプロイと動作確認」を実施していない、かつデータベースノードとHadoopクライアントノードが異なるホストである場合のみ：**「5.サンプルアプリケーションのデプロイと動作確認」の手順5～手順8を実施し、experimental.sh用SSHブリッジスクリプトを用意します。
 
 ##6.3. バッチアプリケーションの実行
 デプロイしたバッチアプリケーションを実行し、正常に動作することを確認します。
