@@ -1,3 +1,4 @@
+
 #Application Development Guide (ja)
 
 #目次
@@ -49,38 +50,53 @@ Asakusa Frameworkは、MySQLに登録したテーブルやビューの情報を�
 
 **表 利用可能なデータ型**
 
-MySQLでのデータ型|Javaでのデータ型|NULLを許すJavaでのデータ型|備考
--|-
-TINYINT|byte|ByteOption
-SMALLINT|short|ShortOption
-INT|int|IntOption
-BIGINT|long|LongOption
-DECIMAL|BigDecimal|DecimalOption|java.math.BigDecimal
-DATE|Date[^2](#ft_2)|DateOption|フレームワーク独自の日付型
-DATETIME|DateTime[^3](#ft_3)|DateTimeOption|フレームワーク独自の日付時刻型
-TIMESTAMP|DateTime|DateTimeOption|〃
-CHAR|Text|StringOption|Hadoop組み込みの型 (org.apache.hadoop.io.Text)
-VARCHAR|Text|StringOption|〃
+<table>
+<thead>
+<tr><th>MySQLでのデータ型</th><th>Javaでのデータ型</th><th>NULLを許すJavaでのデータ型</th><th>備考</th></tr>
+</thead>
+<tbody>
+<tr><td>TINYINT</td><td>byte</td><td>ByteOption</td><td></td></tr>
+<tr><td>SMALLINT</td><td>short</td><td>ShortOption</td><td></td></tr>
+<tr><td>INT</td><td>int</td><td>IntOption</td><td></td></tr>
+<tr><td>BIGINT</td><td>long</td><td>LongOption</td><td></td></tr>
+<tr><td>DECIMAL</td><td>BigDecimal</td><td>DecimalOption</td><td>java.math.BigDecimal</td></tr>
+<tr><td>DATE</td><td>Date<a href=#ft_2>[^2]</a></td><td>DateOption</td><td>フレームワーク独自の日付型</td></tr>
+<tr><td>DATETIME</td><td>DateTime<a href=#ft_3>[^3]</a></td><td>DateTimeOption</td><td>フレームワーク独自の日付時刻型</td></tr>
+<tr><td>TIMESTAMP</td><td>DateTime</td><td>DateTimeOption</td><td>〃</td></tr>
+<tr><td>CHAR</td><td>Text</td><td>StringOption</td><td>Hadoop組み込みの型 (org.apache.hadoop.io.Text)</td></tr>
+<tr><td>VARCHAR</td><td>Text[^2](#ft_2)</td><td>StringOption</td><td>〃</td></tr>
+</tbody>
+</table>
 
 それぞれのテーブルには、以下の管理用カラム[^4](#ft_4)を含める必要[^5](#ft_5)があります。テーブルの主キーは、必ずカラム「SID」である必要があります (表 必須システムカラムの一覧)。
 
 **表 必須システムカラムの一覧**
 
-カラム名|型|制約|備考
--|-
-SID|BIGINT|PRIMARY KEY AUTO_INCREMENT|レコードを一意に識別するための値。
-VERSION_NO|BIGINT||楽観的排他制御に利用するレコードのバージョン
-RGST_DATETIME|DATETIME||レコードの登録日時
-UPDT_DATETIME|DATETIME||レコードの更新日時
+<table>
+<thead>
+<tr><th>カラム名</th><th>型</th><th>制約</th><th>備考</th></tr>
+</thead>
+<tbody>
+<tr><td>SID</td><td>BIGINT</td><td>PRIMARY KEY AUTO_INCREMENT</td><td>レコードを一意に識別するための値。</td></tr>
+<tr><td>VERSION_NO</td><td>BIGINT</td><td></td><td>楽観的排他制御に利用するレコードのバージョン</td></tr>
+<tr><td>RGST_DATETIME</td><td>DATETIME</td><td></td><td>レコードの登録日時</td></tr>
+<tr><td>UPDT_DATETIME</td><td>DATETIME</td><td></td><td>レコードの更新日時</td></tr>
+</tbody>
+</table>
 
 また、それぞれのテーブルには、以下のカラム名を使用することは出来ません[^6](#ft_6) (表 使用禁止カラム名一覧)。
 
 **表 使用禁止カラム名一覧**
 
-カラム名|備考
--|-
-__TEMP_SID|テンポラリSID
-__DUPLICATE_FLG|重複チェックフラグ
+<table>
+<thead>
+<tr><th>カラム名</th><th>備考</th></tr>
+</thead>
+<tbody>
+<tr><td>__TEMP_SID</td><td>テンポラリSID</td></tr>
+<tr><td>__DUPLICATE_FLG</td><td>重複チェックフラグ</td></tr>
+</tbody>
+</table>
 
 たとえば、以下のような文で作成されたテーブルから、テーブルモデルクラスを作成できます (リスト テーブルの例)。
 
@@ -185,27 +201,37 @@ $ mvn process-resources
 
 **表 作成されたデータモデルクラスのメンバ**
 
-種類|名前|備考
--|-
-フィールド|<カラム名[^11](#ft_11)>|NULLを考慮したデータ型(3.1)を利用する
-ゲッターメソッド|get<カラム名>[^12](#ft_12)|値がNULLの場合、NullPointerExceptionをスローする
-セッターメソッド|set<カラム名>|プリミティブ型の場合、NULLを設定できない
-NULLを考慮したゲッターメソッド|get<カラム名>Option|NULLを考慮したデータ型を返す
-NULLを考慮したセッターメソッド|set<カラム名>Option|NULLを考慮したデータ型を指定し、コピーを作成して保持する
+<table>
+<thead>
+<tr><th>種類</th><th>名前</th><th>備考</th></tr>
+</thead>
+<tbody>
+<tr><td>フィールド</td><td>[カラム名]<a href=#ft_11>[^11]</a></td><td>NULLを考慮したデータ型(3.1)を利用する</td></tr>
+<tr><td>ゲッターメソッド</td><td>get[カラム名]<a href=#ft_12>[^12]</a></td><td>値がNULLの場合、NullPointerExceptionをスローする</td></tr>
+<tr><td>セッターメソッド</td><td>set[カラム名]</td><td>プリミティブ型の場合、NULLを設定できない</td></tr>
+<tr><td>NULLを考慮したゲッターメソッド</td><td>get[カラム名]Option</td><td>NULLを考慮したデータ型を返す</td></tr>
+<tr><td>NULLを考慮したセッターメソッド</td><td>set[カラム名]Option</td><td>NULLを考慮したデータ型を指定し、コピーを作成して保持する</td></tr>
+</tbody>
+</table>
 
 上記のメンバの他に、いくつかの特殊なメソッドが自動的に作成されます (表 作成されたデータモデルクラスの特殊なメソッド)。これらはいずれもフレームワークが内部的に使用します。
 
 **表 作成されたデータモデルクラスの特殊なメソッド**
 
-機能|名前|備考
--|-
-コピー|copyFrom|他のデータモデルオブジェクトの内容を、現在のオブジェクトにコピーする<br>(全てのデータモデルに共通のメソッド)
-直列化|writeTo|データモデルオブジェクトの内容を、DataOutputに書き出す<br>(全てのデータモデルに共通のメソッド)
-非直列化|readFields|データモデルオブジェクトの内容をDataInputから読み出し、反映する<br>(全てのデータモデルに共通のメソッド)
-結合|joinFrom|2つのデータモデルオブジェクトの内容を結合し、結合モデルオブジェクトに書き出す<br>(結合モデルクラスのみ)
-非結合|splitInto|結合モデルの内容を、2つのデータモデルオブジェクトに書き出す<br>(結合モデルクラスのみ)
-集計開始|startSummarization|データモデルオブジェクトの内容を、集計モデルオブジェクトに書き出す<br>(集計モデルクラスのみ)
-集計合成|combineSummarization|集計モデルオブジェクトの内容を、現在の集計モデルオブジェクトに合成する<br>(集計モデルクラスのみ)
+<table>
+<thead>
+<tr><th>種類</th><th>名前</th><th>備考</th></tr>
+</thead>
+<tbody>
+<tr><td>コピー</td><td>copyFrom</td><td>他のデータモデルオブジェクトの内容を、現在のオブジェクトにコピーする<br>(全てのデータモデルに共通のメソッド)</td></tr>
+<tr><td>直列化</td><td>writeTo</td><td>データモデルオブジェクトの内容を、DataOutputに書き出す<br>(全てのデータモデルに共通のメソッド)</td></tr>
+<tr><td>非直列化</td><td>readFields</td><td>データモデルオブジェクトの内容をDataInputから読み出し、反映する<br>(全てのデータモデルに共通のメソッド)</td></tr>
+<tr><td>結合</td><td>joinFrom</td><td>2つのデータモデルオブジェクトの内容を結合し、結合モデルオブジェクトに書き出す<br>(結合モデルクラスのみ)</td></tr>
+<tr><td>非結合</td><td>splitInto</td><td>結合モデルの内容を、2つのデータモデルオブジェクトに書き出す<br>(結合モデルクラスのみ)</td></tr>
+<tr><td>集計開始</td><td>startSummarization</td><td>データモデルオブジェクトの内容を、集計モデルオブジェクトに書き出す<br>(集計モデルクラスのみ)</td></tr>
+<tr><td>集計合成</td><td>combineSummarization</td><td>集計モデルオブジェクトの内容を、現在の集計モデルオブジェクトに合成する<br>(集計モデルクラスのみ)</td></tr>
+</tbody>
+</table>
 
 #<a name="chapter_4"></a>4. 演算子の作成
 Asakusa Frameworkでは、HadoopのMapReduceフレームワークを直接使う代わりに、「演算子」と呼ばれる処理の単位をデータフローの形式で組み合わせて処理を記述します。ここでは、その演算子を作成する方法を紹介します。
@@ -215,26 +241,31 @@ Asakusa Frameworkで利用可能な演算子は「表 利用可能な演算子�
 
 **表 利用可能な演算子**
 
-注釈|名前|基本|概要
--|-
-Branch|分岐演算子||入力をデータの内容を元に分類し、それぞれの出力に振り分ける
-Checkpoint|チェックポイント演算子|○|入力されたデータをそのまま出力するが、その際にデータを永続化し、以降に失敗した場合にそこから計算を再試行できるようにする
-CoGroup|グループ結合演算子||2種類以上のデータをそれぞれ条件に応じてグループ化し、さらにそれらのグループ同士を等価結合する
-Confluent|合流演算子|○|複数の入力をまとめて、単一の出力とする
-Convert|変換演算子||入力されたデータを他の種類のデータに変換し、出力に流す
-Duplicate|複製演算子|○|単一の入力を複製して、複数の出力に流す
-Empty|空演算子|○|出力先に何もデータを流さない疑似演算子
-GroupSort|グループ整列演算子||単一の入力をグループ化し、グループ内で整列したリストとして処理した結果を出力する
-Identity|恒等演算子|○|入力されたデータをそのまま出力する
-Logging|ロギング演算子||入力されたデータをそのまま出力するが、その際にロギングを行う
-MasterBranch|マスタ分岐演算子||トランザクションデータに対して対応するマスタデータを引き当て、それらの情報を利用して出力を振り分ける
-MasterCheck|マスタ確認演算子||トランザクションデータに対して対応するマスタデータの存在を確認し、発見できたものと発見できなかったものに分けて出力に流す
-MasterJoin|マスタ結合演算子||トランザクションデータに対して対応するマスタデータを結合し、出力に流す
-MasterJoinUpdate|マスタつき更新演算子||トランザクションデータに対して対応するマスタデータ引き当て、それらの情報を利用してトランザクションデータを変更し、出力に流す
-Split|分割演算子||結合済みのデータを入力に取り、結合前のデータに分割してそれぞれ出力する
-Stop|停止演算子|○|入力に対して何も行わない疑似演算子
-Summarize|単純集計演算子||単一の入力を特定の項目でグループ化し、グループ内で集計した結果を出力する
-Update|更新演算子||単一の入力に流れるデータの項目を変更し、出力に流す
+<table>
+<thead>
+<tr><th>注釈</th><th>名前</th><th>基本</th><th>概要</th></tr>
+</thead>
+<tbody>
+<tr><td>Branch</td><td>分岐演算子</td><td></td><td>入力をデータの内容を元に分類し、それぞれの出力に振り分ける</td></tr>
+<tr><td>Checkpoint</td><td>チェックポイント演算子</td><td>○</td><td>入力されたデータをそのまま出力するが、その際にデータを永続化し、以降に失敗した場合にそこから計算を再試行できるようにする</td></tr>
+<tr><td>CoGroup</td><td>グループ結合演算子</td><td></td><td>2種類以上のデータをそれぞれ条件に応じてグループ化し、さらにそれらのグループ同士を等価結合する</td></tr>
+<tr><td>Confluent</td><td>合流演算子</td><td>○</td><td>複数の入力をまとめて、単一の出力とする</td></tr>
+<tr><td>Convert</td><td>変換演算子</td><td></td><td>入力されたデータを他の種類のデータに変換し、出力に流す</td></tr>
+<tr><td>Duplicate</td><td>複製演算子</td><td>○</td><td>単一の入力を複製して、複数の出力に流す</td></tr>
+<tr><td>Empty</td><td>空演算子</td><td>○</td><td>出力先に何もデータを流さない疑似演算子</td></tr>
+<tr><td>GroupSort</td><td>グループ整列演算子</td><td></td><td>単一の入力をグループ化し、グループ内で整列したリストとして処理した結果を出力する</td></tr>
+<tr><td>Identity</td><td>恒等演算子</td><td>○</td><td>入力されたデータをそのまま出力する</td></tr>
+<tr><td>Logging</td><td>ロギング演算子</td><td></td><td>入力されたデータをそのまま出力するが、その際にロギングを行う</td></tr>
+<tr><td>MasterBranch</td><td>マスタ分岐演算子</td><td></td><td>トランザクションデータに対して対応するマスタデータを引き当て、それらの情報を利用して出力を振り分ける</td></tr>
+<tr><td>MasterCheck</td><td>マスタ確認演算子</td><td></td><td>トランザクションデータに対して対応するマスタデータの存在を確認し、発見できたものと発見できなかったものに分けて出力に流す</td></tr>
+<tr><td>MasterJoin</td><td>マスタ結合演算子</td><td></td><td>トランザクションデータに対して対応するマスタデータを結合し、出力に流す</td></tr>
+<tr><td>MasterJoinUpdate</td><td>マスタつき更新演算子</td><td></td><td>トランザクションデータに対して対応するマスタデータ引き当て、それらの情報を利用してトランザクションデータを変更し、出力に流す</td></tr>
+<tr><td>Split</td><td>分割演算子</td><td></td><td>結合済みのデータを入力に取り、結合前のデータに分割してそれぞれ出力する</td></tr>
+<tr><td>Stop</td><td>停止演算子</td><td>○</td><td>入力に対して何も行わない疑似演算子</td></tr>
+<tr><td>Summarize</td><td>単純集計演算子</td><td></td><td>単一の入力を特定の項目でグループ化し、グループ内で集計した結果を出力する</td></tr>
+<tr><td>Update</td><td>更新演算子</td><td></td><td>単一の入力に流れるデータの項目を変更し、出力に流す</td></tr>
+</tbody>
+</table>
 
 ##4.2. 演算子クラスの作成
 それぞれの演算子は、演算子注釈を指定したJavaのメソッドとして宣言します。ここではまず、演算子を作成するためのクラスを宣言します。このクラスは、「リスト 演算子クラスの作成例 (空)」のようにJavaの抽象 (abstract) クラスとして宣言します[^13](#ft_13)。
@@ -723,17 +754,20 @@ ASAKUSA_MODELGEN_PACKAGEにはモデルクラスのパッケージ名、exec.arg
 ###5.6.2.1. フロー部品用テストドライバ
 フロー部品をテストクラスから実行するためには、フロー部品用のテストドライバクラス「FlowPartTestDriver[^36](#ft_36)」を使用します。FlowPartTestDriverが提供する主なメソッド[^37](#ft_37)を以下に示します。
 
-**表 フロー部品用テストドライバAPI**
-
-メソッド|説明
--|-
-`FlowPartTestDriver()`|テストドライバを生成します。<br>引数なしのコンストラクタは、テストで使用するテストデータ定義シートを、以下の場所から取得します。<br><プロジェクトのルート>/src/main/data/excel/<テストクラス名（パッケージ部分除く）>/<テストメソッド名>
-`FlowPartTestDriver(List<File> testDataFileList)`|テストドライバを生成します。<br>Fileクラスのリストを指定するコンストラクタは、テストで使用するテストデータ定義シートのパスを個別に指定することができます。
-`void runTest(FlowDescription flowDescription)`|引数で指定したフロー部品を使ってテストを実行します。
-`<T> In<T> createIn(Class<T> modelType)`|フロー部品の入力となる、データモデルクラスを指定します。<br>なお引数にString型(テーブル名)をとる同名のメソッドも存在しますが、こちらのメソッドの使用を推奨します。
-`<T> In<T> createIn(Class<T> modelType, excelFileName)`|フロー部品の入力オブジェクトを生成します。フロー部品の入力に同一モデル（テーブル）が複数存在する場合には、第2に引数に入力となるテストデータ定義シートを指定します。
-`<T> Out<T> createOut(Class<T> modelType)`|フロー部品の出力となる、データモデルクラスを指定します。<br>なお引数にString型(テーブル名)をとる同名のメソッドも存在しますが、こちらのメソッドの使用を推奨します。
-`<T> Out<T> createOut(Class<T> modelType, excelFileName)`|フロー部品の出力となる、データモデルクラスに対応するテーブル名を指定します。フロー部品の出力に同一モデル（テーブル）が複数存在する場合には、第2に引数に期待値を定義したテストデータ定義シートを指定します。なお、このメソッドを使用する場合、期待値用のテストデータ定義シートは入力用のテストデータ定義シートのサブディレクトリに配置する必要があります。
+* `FlowPartTestDriver()`：テストドライバを生成します。
+    * 引数なしのコンストラクタは、テストで使用するテストデータ定義シートを、以下の場所から取得します。<br><プロジェクトのルート>/src/main/data/excel/<テストクラス名（パッケージ部分除く）>/<テストメソッド名>
+* `FlowPartTestDriver(List<File> testDataFileList)`：テストドライバを生成します。
+    * Fileクラスのリストを指定するコンストラクタは、テストで使用するテストデータ定義シートのパスを個別に指定することができます。
+* `void runTest(FlowDescription flowDescription)`：引数で指定したフロー部品を使ってテストを実行します。
+* `<T> In<T> createIn(Class<T> modelType)`：フロー部品の入力となる、データモデルクラスを指定します。
+    * なお引数にString型(テーブル名)をとる同名のメソッドも存在しますが、こちらのメソッドの使用を推奨します。
+* `<T> In<T> createIn(Class<T> modelType, excelFileName)`：フロー部品の入力オブジェクトを生成します。
+    * フロー部品の入力に同一モデル（テーブル）が複数存在する場合には、第2に引数に入力となるテストデータ定義シートを指定します。
+* `<T> Out<T> createOut(Class<T> modelType)`：フロー部品の出力となる、データモデルクラスを指定します。
+    * なお引数にString型(テーブル名)をとる同名のメソッドも存在しますが、こちらのメソッドの使用を推奨します。
+* `<T> Out<T> createOut(Class<T> modelType, excelFileName)`：フロー部品の出力となる、データモデルクラスに対応するテーブル名を指定します。
+    * フロー部品の出力に同一モデル（テーブル）が複数存在する場合には、第2に引数に期待値を定義したテストデータ定義シートを指定します。
+    * なお、このメソッドを使用する場合、期待値用のテストデータ定義シートは入力用のテストデータ定義シートのサブディレクトリに配置する必要があります。
 
 ###5.6.2.2. フロー部品用テストクラスの例
 フロー部品用テストクラス（テストメソッド）の例を以下に示します。
@@ -778,15 +812,17 @@ public class ExFlowPartTest {
 
 このThunderGateを利用してインポート処理を行うには、「リスト ThunderGateを利用したインポート処理の記述例」のように「DbImporterDescription[^38](#ft_38)」を継承したクラス(インポート処理記述クラス)を作成[^39](#ft_39)し、必要なメソッドをオーバーライドします。DbImporterDescriptionに指定するメソッドを以下に示します。
 
-**表 DbImporterDescriptionに指定するメソッド一覧**
-
-メソッド|必須/任意|説明
--|-
-`String getTargetName()`|必須|インポータが使用するターゲット名（データソースを表す識別子）を戻り値に指定します。<br>インポータは実行時に $ASAKUSA_HOME/bulkloader/conf 配下に配置した[ターゲット名]-jdbc.properties に記述されたデータベース接続情報定義ファイルを使用してデータベースに対するアクセスを行います。<br>開発環境上では、デフォルトでasakusa-jdbc.properties が用意されています。任意のデータソース名を使用する場合は、上記に記したディレクトリ配下にデータベース接続情報定義ファイルを追加で作成して下さい。
-`Class<?> getModelType()`|必須|インポータが処理対象とするモデルオブジェクトの型を表すクラスを戻り値に指定します。<br>インポータは実行時にモデルクラスを作成する元となったテーブル名に対してインポート処理を行います。
-`LockType getLockType()`|必須|インポータの処理時に行われるロックの種類を戻り値に指定します。指定可能なロック種別についてはcom.asakusafw.vocabulary.bulkloader.BulkLoadImporterDescription.LockType のJavaDocを参照して下さい。
-`String getWhere()`|任意|インポータが利用する抽出条件をSQLの条件式で指定します。指定する文字列はMySQL形式の"WHERE"以降の文字列である必要があります。
-`DataSize getDataSize()`|任意|インポートするデータのおおよそのサイズを指定します。コンパイラはこのデータサイズをヒントに実行計画を作成します。
+* `String getTargetName()`：必須：インポータが使用するターゲット名（データソースを表す識別子）を戻り値に指定します。
+    * インポータは実行時に $ASAKUSA_HOME/bulkloader/conf 配下に配置した[ターゲット名]-jdbc.properties に記述されたデータベース接続情報定義ファイルを使用してデータベースに対するアクセスを行います。
+    * 開発環境上では、デフォルトでasakusa-jdbc.properties が用意されています。任意のデータソース名を使用する場合は、上記に記したディレクトリ配下にデータベース接続情報定義ファイルを追加で作成して下さい。
+* `Class<?> getModelType()`：必須：インポータが処理対象とするモデルオブジェクトの型を表すクラスを戻り値に指定します。
+    * インポータは実行時にモデルクラスを作成する元となったテーブル名に対してインポート処理を行います。
+* `LockType getLockType()`：必須：インポータの処理時に行われるロックの種類を戻り値に指定します。
+    * 指定可能なロック種別についてはcom.asakusafw.vocabulary.bulkloader.BulkLoadImporterDescription.LockType のJavaDocを参照して下さい。
+* `String getWhere()`：任意：インポータが利用する抽出条件をSQLの条件式で指定します。
+    * 指定する文字列はMySQL形式の"WHERE"以降の文字列である必要があります。
+* `DataSize getDataSize()`：任意：インポートするデータのおおよそのサイズを指定します。
+    * コンパイラはこのデータサイズをヒントに実行計画を作成します。
 
 以下の例では、テーブルモデルクラスHogeに対応するテーブルの全データをロードして、その際にテーブルロックを取得します。
 
@@ -813,12 +849,10 @@ public class HogeFromDb extends DbImporterDescription {
 
 ThunderGateを利用してエクスポート処理を行うには、「リスト ThunderGateを利用したエクスポート処理の記述」のように「DbExporterDescription[^40](#ft_40)」を継承したクラス(エクスポート処理記述クラス)を作成[^41](#ft_41)し、必要なメソッドをオーバーライドします。DbExporterDescriptionに指定するメソッドを以下に示します。
 
-**表 DbExporterDescriptionに指定するメソッド一覧**
-
-メソッド|必須/任意|説明
--|-
-`String getTargetName()`|必須|エクスポータが使用するターゲット名（データソースを表す識別子）を戻り値に指定します。<br>利用方法はインポータと同様です。詳細は （表 DbImporterDescriptionに指定するメソッド一覧） のgetTargetName()の説明を参照して下さい。
-`Class<?> getModelType()`|必須|エクスポータが処理対象とするモデルオブジェクトの型を表すクラスを戻り値に指定します。<br>エクスポータは実行時にモデルクラスを作成する元となったテーブル名に対してエクスポート処理を行います。
+* `String getTargetName()`：必須：エクスポータが使用するターゲット名（データソースを表す識別子）を戻り値に指定します。
+    * 利用方法はインポータのgetTargetName()と同様です。
+* `Class<?> getModelType()`：必須：エクスポータが処理対象とするモデルオブジェクトの型を表すクラスを戻り値に指定します。
+    * エクスポータは実行時にモデルクラスを作成する元となったテーブル名に対してエクスポート処理を行います。
 
 この例では、テーブルモデルクラスHogeに対応するテーブルに対して、Hadoopでの処理結果を書き戻します。
 
@@ -1007,13 +1041,13 @@ Eclipse上では、通常のJavaを使った開発と同様、ソースを記述
 ###6.8.2. ジョブフローのテストクラス作成
 ジョブフローをテストクラスから実行するためには、フロー部品用のテストドライバクラス「JobFlowTestDriver[^50](#ft_50)」を使用します。JobFlowTestDriverが提供する主なメソッド[^51](#ft_51)を以下に示します。
 
-**表 ジョブフロー用テストドライバAPI**
-
-メソッド|説明
--|-
-`JobFlowTestDriver()`|テストドライバを生成します。<br>引数なしのコンストラクタは、テストで使用するテストデータ定義シートを、以下の場所から取得します。<br><プロジェクトのルート>/src/main/data/excel/<テストクラス名（パッケージ部分除く）>/<テストメソッド名>
-`JobFlowTestDriver (List<File> testDataFileList)`|テストドライバを生成します。<br>Fileクラスのリストを指定するコンストラクタは、テストで使用するテストデータ定義シートのパスを個別に指定することができます。<br>※ジョブフローの実行には、「バッチID」を指定する必要があります。ここで示すコンストラクタを使った場合、バッチIDは固定で「bid」が使用されます。コンストラクタには「バッチID」を引数に指定するものも用意していますが、通常は使用する必要はありません。
-`void runTest(FlowDescription flowDescription)`|引数で指定したジョブフロークラスを使ってテストを実行します。
+* `JobFlowTestDriver()`：テストドライバを生成します。
+    * 引数なしのコンストラクタは、テストで使用するテストデータ定義シートを、以下の場所から取得します。
+    * <プロジェクトのルート>/src/main/data/excel/<テストクラス名（パッケージ部分除く）>/<テストメソッド名>
+* `JobFlowTestDriver (List<File> testDataFileList)`：テストドライバを生成します。
+    * Fileクラスのリストを指定するコンストラクタは、テストで使用するテストデータ定義シートのパスを個別に指定することができます。
+    * ジョブフローの実行には、「バッチID」を指定する必要があります。ここで示すコンストラクタを使った場合、バッチIDは固定で「bid」が使用されます。コンストラクタには「バッチID」を引数に指定するものも用意していますが、通常は使用する必要はありません。
+* `void runTest(FlowDescription flowDescription)`：引数で指定したジョブフロークラスを使ってテストを実行します。
 
 ###6.8.2.1. ジョブフロー用テストクラスの例
 ジョブフロー用テストクラス（テストメソッド）の例を以下に示します。
@@ -1049,13 +1083,13 @@ public class ExJobFlowTest {
 
 補助インポータを使用してインポート処理を行うには、「リスト 補助インポータの動作を定義するクラスの例」のように「SecondaryImporterDescription[^53](#ft_53)」を継承したクラス(インポート処理記述クラス)を作成し、必要なメソッドをオーバーライドします。SecondaryImporterDescriptionに指定するメソッドを以下に示します。
 
-**表 SecondaryImporterDescriptionに指定するメソッド一覧**
-
-メソッド|必須/任意|説明
--|-
-`String getTargetName()`|必須|補助インポータが使用するターゲット名（データソースを表す識別子）を戻り値に指定します。通常のインポータとは異なるターゲット名を指定します。補助インポータ実行時にはターゲット名に対応するデータベース接続情報定義ファイルを配置しておく必要があります。<br>データベース接続情報定義ファイルの定義方法は通常のインポータと同様です。詳細は （表 DbImporterDescriptionに指定するメソッド一覧） のgetTargetName()の説明を参照して下さい。
-`Class<?> getModelType()`|必須|補助インポータが処理対象とするモデルオブジェクトの型を表すクラスを戻り値に指定します。利用方法は通常のインポータと同様です。
-`String getWhere()`|任意|補助インポータが利用する抽出条件をSQLの条件式で指定します。利用方法は通常のインポータと同様です。
+* `String getTargetName()`：必須：補助インポータが使用するターゲット名（データソースを表す識別子）を戻り値に指定します。
+    * 通常のインポータとは異なるターゲット名を指定します。補助インポータ実行時にはターゲット名に対応するデータベース接続情報定義ファイルを配置しておく必要があります。
+    * データベース接続情報定義ファイルの定義方法は通常のインポータと同様です。
+* `Class<?> getModelType()`：必須：補助インポータが処理対象とするモデルオブジェクトの型を表すクラスを戻り値に指定します。
+    * 利用方法は通常のインポータと同様です。
+* `String getWhere()`：任意：補助インポータが利用する抽出条件をSQLの条件式で指定します。
+    * 利用方法は通常のインポータと同様です。
 
 **リスト 補助インポータの動作を定義するクラスの例**
 ```java
@@ -1155,19 +1189,19 @@ public class DupCheckExporterExample1 extends DupCheckDbExporterDescription {
 }
 ```
 
-それぞれのオーバーライドしたメソッドでは、「表 正常テーブルよりもエラーテーブルの情報が少ない場合の設定」のように設定します。
+それぞれのオーバーライドしたメソッドでは、以下のように設定します。
 
-**表 正常テーブルよりもエラーテーブルの情報が少ない場合の設定**
-
-メソッド名|このケースでの設定方法
--|-
-getTargetName()|エクスポータが使用するターゲット名（データソースを表す識別子）を戻り値に指定します。利用方法は通常のエクスポータやインポータと同様です。詳細は （表 DbImporterDescriptionに指定するメソッド一覧） のgetTargetName()の説明を参照して下さい。
-getModelType()|正常テーブルのテーブルモデルクラスを返します。
-getNormalModelType()|正常テーブルのテーブルモデルクラスを返します。
-getErrorModelType()|エラーテーブルのテーブルモデルクラスを返します。
-getCheckColumnNames()|重複チェックを行うカラム名の一覧を返します。この値は、正常テーブルのテーブルモデルに存在するカラムを指定する必要があります。
-getErrorCodeColumnName()|エラーコードを格納するカラム名を返します。この値は、エラーテーブルに実際に存在するカラム名である必要があります。
-getErrorCodeValue()|重複チェックに失敗した場合に設定されるエラーコードです。この値は重複チェックに失敗したレコードがエラーテーブルに格納される際に、上記「エラーコードを格納するカラム」に自動的に設定されます。
+* `getTargetName()`：エクスポータが使用するターゲット名（データソースを表す識別子）を戻り値に指定します。
+    * 利用方法は通常のエクスポータやインポータと同様です。
+* `getModelType()`：正常テーブルのテーブルモデルクラスを返します。
+* `getNormalModelType()`：正常テーブルのテーブルモデルクラスを返します。
+* `getErrorModelType()`：エラーテーブルのテーブルモデルクラスを返します。
+* `getCheckColumnNames()`：重複チェックを行うカラム名の一覧を返します。
+    * この値は、正常テーブルのテーブルモデルに存在するカラムを指定する必要があります。
+* `getErrorCodeColumnName()`：エラーコードを格納するカラム名を返します。
+    * この値は、エラーテーブルに実際に存在するカラム名である必要があります。
+* `getErrorCodeValue()`：重複チェックに失敗した場合に設定されるエラーコードです。
+    * この値は重複チェックに失敗したレコードがエラーテーブルに格納される際に、上記「エラーコードを格納するカラム」に自動的に設定されます。
 
 ###6.9.2.2. 正常テーブルとエラーテーブルの構造が大きく異なる場合
 正常テーブルよりもエラーテーブルの情報が多い場合や、正常テーブルとエラーテーブルの構造が大きく異なる場合には、それらの両方のカラムを持つテーブルを仮に作成する必要があります。ここでは、そのようなテーブルを「ユニオンテーブル」と仮に呼ぶことにします。
@@ -1230,19 +1264,19 @@ public class DupCheckExporterExample2 extends DupCheckDbExporterDescription {
 }
 ```
 
-この構造は「6.9.2.1 正常テーブルよりもエラーテーブルの情報が少ない場合」とほとんど同じですが、メソッド「getModelType()」の戻り値が異なっています。ジョブフローの出力もここに指定する型(ユニオンテーブルのテーブルモデル)でなくてはならないことに注意して下さい。全体としては、「表 正常テーブルとエラーテーブルの構造が大きく異なる場合の設定」のように設定します。
+この構造は「6.9.2.1 正常テーブルよりもエラーテーブルの情報が少ない場合」とほとんど同じですが、メソッド「getModelType()」の戻り値が異なっています。ジョブフローの出力もここに指定する型(ユニオンテーブルのテーブルモデル)でなくてはならないことに注意して下さい。全体としては以下のように設定します。
 
-**表 正常テーブルとエラーテーブルの構造が大きく異なる場合の設定**
-
-メソッド名|このケースでの設定方法
--|-
-getTargetName()|エクスポータが使用するターゲット名（データソースを表す識別子）を戻り値に指定します。利用方法は通常のエクスポータやインポータと同様です。詳細は （表 DbImporterDescriptionに指定するメソッド一覧） のgetTargetName()の説明を参照して下さい。
-getModelType()|ユニオンテーブルのテーブルモデルクラスを返します。
-getNormalModelType()|正常テーブルのテーブルモデルクラスを返します。
-getErrorModelType()|エラーテーブルのテーブルモデルクラスを返します。
-getCheckColumnNames()|重複チェックを行うカラム名の一覧を返します。この値は、正常テーブルのテーブルモデルに存在するカラムを指定する必要があります。
-getErrorCodeColumnName()|エラーコードを格納するカラム名を返します。この値は、エラーテーブルに実際に存在するカラム名である必要があります。
-getErrorCodeValue()|重複チェックに失敗した場合に設定されるエラーコードです。この値は重複チェックに失敗したレコードがエラーテーブルに格納される際に、上記「エラーコードを格納するカラム」に自動的に設定されます。
+`getTargetName()`：エクスポータが使用するターゲット名（データソースを表す識別子）を戻り値に指定します。
+    * 利用方法は通常のエクスポータやインポータと同様です。
+`getModelType()`：ユニオンテーブルのテーブルモデルクラスを返します。
+`getNormalModelType()`：正常テーブルのテーブルモデルクラスを返します。
+`getErrorModelType()`：エラーテーブルのテーブルモデルクラスを返します。
+`getCheckColumnNames()：重複チェックを行うカラム名の一覧を返します。
+    * この値は、正常テーブルのテーブルモデルに存在するカラムを指定する必要があります。
+`getErrorCodeColumnName()：エラーコードを格納するカラム名を返します。
+    * この値は、エラーテーブルに実際に存在するカラム名である必要があります。
+`getErrorCodeValue()`：重複チェックに失敗した場合に設定されるエラーコードです。
+    * この値は重複チェックに失敗したレコードがエラーテーブルに格納される際に、上記「エラーコードを格納するカラム」に自動的に設定されます。
 
 この機能で想定するユースケースは、「別システムからの取り込みとクレンジング処理のバッチ」です。
 
@@ -1343,14 +1377,17 @@ $ mvn clean package
 
 **表 ビルドオプションの一覧**
 
-オプション名|デフォルト|効果
--|-
-enableCombiner|無効|Combinerの処理が可能である場合に、Combinerを自動生成する
-compressFlowPart|無効|フロー部品の展開の際に、バリアを外してステージ数が少なくなるように圧縮する
-compressConcurrentStage|有効|互いに影響のないステージを合成して圧縮する
-hashJoinForTiny|有効|データサイズがTINY指定 (6.1) のデータをハッシュ表で結合する (実装中)
-hashJoinForSmall|無効|データサイズがSMALL指定(6.1) のデータをハッシュ表で結合する (実装中)
-enableDebugLogging|無効|DEBUG指定されたロギング演算子を有効にする
+<table>
+<thead>
+<tr><th>オプション名</th><th>デフォルト</th><th>効果</th></tr>
+<tr><td>enableCombiner</td><td>無効</td><td>Combinerの処理が可能である場合に、Combinerを自動生成する</td></tr>
+<tr><td>compressFlowPart</td><td>無効</td><td>フロー部品の展開の際に、バリアを外してステージ数が少なくなるように圧縮する</td></tr>
+<tr><td>compressConcurrentStage</td><td>有効</td><td>互いに影響のないステージを合成して圧縮する</td></tr>
+<tr><td>hashJoinForTiny</td><td>有効</td><td>データサイズがTINY指定 (6.1) のデータをハッシュ表で結合する (実装中)</td></tr>
+<tr><td>hashJoinForSmall</td><td>無効</td><td>データサイズがSMALL指定(6.1) のデータをハッシュ表で結合する (実装中)</td></tr>
+<tr><td>enableDebugLogging</td><td>無効</td><td>DEBUG指定されたロギング演算子を有効にする</td></tr>
+</tbody>
+</table>
 
 ##7.5. バッチのテスト
 バッチのテストは、外部のワークフローエンジンと連携して行うことを想定していますが、開発環境上からもジョブフローのテストとほぼ同じ方法で、以下に示す方法でテストを行うことが可能です。
@@ -1361,13 +1398,12 @@ enableDebugLogging|無効|DEBUG指定されたロギング演算子を有効に�
 ###7.5.2. バッチのテストクラス作成
 バッチをテストクラスから実行するためには、バッチのテストドライバクラス「BatchTestDriver[^64](#ft_64)」を使用します。BatchTestDriverが提供する主なメソッド[^65](#ft_65)を以下に示します。
 
-**表 バッチ用テストドライバAPI**
-
-メソッド|説明
--|-
-`BatchTestDriver()`|テストドライバを生成します。<br>引数なしのコンストラクタは、テストで使用するテストデータ定義シートを、以下の場所から取得します。<br><プロジェクトのルート>/src/main/data/excel/<テストクラス名（パッケージ部分除く）>/<テストメソッド名>
-`BatchTestDriver (List<File> testDataFileList)`|テストドライバを生成します。<br>Fileクラスのリストを指定するコンストラクタは、テストで使用するテストデータ定義シートのパスを個別に指定することができます。
-`void runTest(FlowDescription flowDescription)`|引数で指定したバッチクラスを使ってテストを実行します。
+* `BatchTestDriver()`：テストドライバを生成します。
+    * 引数なしのコンストラクタは、テストで使用するテストデータ定義シートを、以下の場所から取得します。
+    * <プロジェクトのルート>/src/main/data/excel/<テストクラス名（パッケージ部分除く）>/<テストメソッド名>
+* `BatchTestDriver (List<File> testDataFileList)`：テストドライバを生成します。
+    * Fileクラスのリストを指定するコンストラクタは、テストで使用するテストデータ定義シートのパスを個別に指定することができます。
+* `void runTest(FlowDescription flowDescription)`：引数で指定したバッチクラスを使ってテストを実行します。
 
 ###7.5.2.1. バッチ用テストクラスの例
 バッチ用テストクラス（テストメソッド）の例を以下に示します。
@@ -1651,10 +1687,15 @@ public void someOperator(Hoge hoge) {
 
 **表 @Keyの要素**
 
-要素名|記載内容|例
--|-
-group|グループ化に利用するプロパティ名[^78](#ft_78)の一覧。<br>これらのフィールドが全て同じものでグループを構成する。<br>空の配列を指定すると全てを単一のグループにまとめる。|group = "value"<br>group = { "string", "name" }<br>group = {}
-order|順序付けに利用するプロパティ名と、順序の一覧。<br>フィールド名の後に"ASC"や"DESC"で順序を指定する。<br>指定しない場合の整列順序は実装依存。|order = "value ASC"<br>order = { "age DESC", "name ASC" }<br>order = {}
+<table>
+<thead>
+<tr><th>要素名</th><th>記載内容</th><th>例</th></tr>
+</thead>
+<tbody>
+<tr><td>group</td><td>グループ化に利用するプロパティ名<a href=ft_78>[^78]</a>の一覧。<br>これらのフィールドが全て同じものでグループを構成する。<br>空の配列を指定すると全てを単一のグループにまとめる。</td><td>group = "value"<br>group = { "string", "name" }<br>group = {}</td></tr>
+<tr><td>order</td><td>順序付けに利用するプロパティ名と、順序の一覧。<br>フィールド名の後に"ASC"や"DESC"で順序を指定する。<br>指定しない場合の整列順序は実装依存。</td><td>order = "value ASC"<br>order = { "age DESC", "name ASC" }<br>order = {}</td></tr>
+</tbody>
+</table>
 
 単一の演算子の中に複数の@Key注釈を指定する場合には、次のことに注意して下さい。
 * それぞれのキーに出現するgroupの項目は、同じ個数である必要があります
