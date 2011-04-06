@@ -1,4 +1,3 @@
-
 #Application Development Guide (ja)
 
 #目次
