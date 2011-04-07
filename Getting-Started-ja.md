@@ -1,13 +1,13 @@
 # Getting Started (ja)
 
-* Asakusa Frameworの開発環境を準備します。
+* Asakusa Frameworkの開発環境を準備します。
 * Asakusa Frameworkを使って最初のバッチアプリケーションを作成し、実行してみます。
 
 ## 開発環境の準備
 Asakusa Frameworkを開発環境を用意します。なお、インストールする各ソフトウェアの対応バージョンについては[[Target Platform (ja)]]を参照してください。
 
 ### Linuxデスクトップ環境の準備
-Asakusa Framwworkを開発するためのLinuxデスクトップ環境（以下開発環境）を用意します。  
+Asakusa Frameworkを開発するためのLinuxデスクトップ環境（以下開発環境）を用意します。  
 開発環境にはsshが必要なため、sshが入っていない場合はインストールしてください。
 
 なお、仮想環境を使用してLinuxデスクトップ環境を準備することもできます。  
@@ -62,7 +62,7 @@ $ mysql -u root
 ### Mavenのインストール
 開発環境にMavenをインストールします。
 
-MavenのインストールについてはMySQLの次のサイト等を参考にして下さい。
+MavenのインストールについてはMavenの次のサイト等を参考にして下さい。
 
 * <http://maven.apache.org/users/index.html>
 
@@ -144,7 +144,7 @@ Y: : Yを入力
 
 ### 開発環境用のAsakusa Frameworkをインストール
 アーキタイプから作成したプロジェクトに含まれるAsakusa Frameworkをインストールします。  
-正常にインストールされると、Antの「BUILD SUCCESS」のログが出力されます。
+正常にインストールされると、Mavenの「BUILD SUCCESS」のログが出力されます。
 ```sh
 $ cd batchapp
 $ mvn assembly:single antrun:run
@@ -158,7 +158,7 @@ $ mvn assembly:single antrun:run
 ### サンプルアプリケーションのテストと実行
 アーキタイプから作成したプロジェクトに含まれるサンプルアプリケーションを実行します。  
 正常にサンプルアプリケーションが実行されると、Junitのテストが3件成功し、  
-Antの「BUILD SUCCESS」のログが出力されます。
+Mavenの「BUILD SUCCESS」のログが出力されます。
 ```sh
 $ mvn clean test
 ...
@@ -185,6 +185,7 @@ $ mvn -Declipse.workspace=$HOME/workspace eclipse:add-maven-repo
 ## プロジェクト構成
 アーキタイプ「asakusa-archetype-batchapp」から生成された  
 Asakusaのプロジェクト構成は以下の通りです。
+
     project
     |-- pom.xml
     |-- build.properties
