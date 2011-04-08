@@ -16,7 +16,7 @@ Asakusa Framework本体とバッチアプリケーションをデプロイする
 
 Hadoopクラスターのいずれかのサーバ（通常マスターノード）に、ThunderGateのコンポーネントのうち「Extractor」「Collector」と呼ばれる、DFS(HDFS)に対する入出力処理を行うコンポーネントをインストールします。「Extractor」「Collector」をインストールするサーバを本資料では「Hadoopクライアントノード」とよびます。
 
-Asakusa Frameworkのデプロイを行う前に、Hadoopクラスターとデータベースノードに対して次の環境構築が行われていることを確認してください。なお、各ソフトウェアの対応バージョンについては[[Target Platform (ja)]]を参照してください。
+Asakusa Frameworkのデプロイを行う前に、Hadoopクラスターとデータベースノードに対して次の環境構築が行われていることを確認してください。なお、各ソフトウェアの対応バージョンについては[[Target Platform ja]]を参照してください。
 
 ##2.1. Hadoopクラスターの環境構築
 Hadoopクラスターに対して以下の環境構築を実施し、動作確認を行ってください。
