@@ -4,7 +4,7 @@
 * Asakusa Frameworkを使って最初のバッチアプリケーションを作成し、実行してみます。
 
 ## 開発環境の準備
-Asakusa Frameworkを開発環境を用意します。なお、インストールする各ソフトウェアの対応バージョンについては[[Target Platform (ja)]]を参照してください。
+Asakusa Frameworkを開発環境を用意します。なお、インストールする各ソフトウェアの対応バージョンについては[[Target-Platform-ja]]を参照してください。
 
 ### Linuxデスクトップ環境の準備
 Asakusa Frameworkを開発するためのLinuxデスクトップ環境（以下開発環境）を用意します。  
