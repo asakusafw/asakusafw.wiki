@@ -17,7 +17,7 @@ Asakusa Framwworkが動作検証を行っている仮想環境は以下の通り
 * VMWare Fusion 3.1.2 (MacOS)
 * VMWare Server 2.0.2 (Linux)
 
-### OSユーザの環境変数設定
+### OSユーザ作成とsshの設定
 Asakusa Frameworkによる開発を行うためのOSユーザを作成します。  
 以下の説明ではOSユーザ「asakusa」を使用することを想定し、「Asakusaユーザ」と記します。
 
