@@ -1,5 +1,10 @@
 Welcome to the asakusafw wiki!
 
+##Resources(Ja)
+###White Paper
+* [Technical WhitePaper (PDF)](https://asakusafw.s3.amazonaws.com/documents/Whitepaper_014.pdf)
+
+###Technical Guide
 * [[Getting Started ja]]
 * [[Application Development Guide ja]]
 * [[Deployment Guide ja]]
@@ -8,3 +13,13 @@ Welcome to the asakusafw wiki!
 ###Tips
  * [Running On Ubuntu ja](https://github.com/tatsuya6502/asakusafw-hack-a-thon/wiki/Ubuntu)
  * [Running On MacOSX ja](https://docs.google.com/present/view?id=dddwrz4d_33d9g3qw92)
+
+###SlideShare
+ * [Asakusa Enterprise Batch Processing Framework for Hadoop](http://www.slideshare.net/okachimachi/asakusa-enterprise-batch-processing-framework-for-hadoop)
+ * [Inside of Asakusa DSL](http://www.slideshare.net/ashigeru/inside-of-asakusa-dsl)
+ * [Asakusa Framework Tutorial](http://www.slideshare.net/marblejenka/asakusa-tutorial)
+ * [Next Step of Asakusa](http://www.slideshare.net/okachimachi/asakusa)
+
+##Resources(En)
+* [[Getting Started en]]
+* [[Target Platform en]]
