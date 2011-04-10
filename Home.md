@@ -11,8 +11,8 @@ Welcome to the asakusafw wiki!
 * [[Target Platform ja]]
 
 ###Tips
-* [Running On Ubuntu ja](https://github.com/tatsuya6502/asakusafw-hack-a-thon/wiki/Ubuntu)
-* [Running On MacOSX ja](https://docs.google.com/present/view?id=dddwrz4d_33d9g3qw92)
+* [Running On Ubuntu](https://github.com/tatsuya6502/asakusafw-hack-a-thon/wiki/Ubuntu)
+* [Running On MacOSX](https://docs.google.com/present/view?id=dddwrz4d_33d9g3qw92)
 
 ###SlideShare
 * [Asakusa Enterprise Batch Processing Framework for Hadoop](http://www.slideshare.net/okachimachi/asakusa-enterprise-batch-processing-framework-for-hadoop)
