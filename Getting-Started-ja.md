@@ -40,12 +40,11 @@ AsakusaユーザからスタンドアロンモードでHadoopのサンプルジ�
 以降の作業ではスタンドアロンモードを使用するため、分散モードになっている場合はスタンドアロンモードに切り替えて下さい。
 
 ### MySQLのインストールとユーザ作成
-開発環境にMySQLをインストールします。また、MySQLのサイトからMySQL用のJDBCドライバを取得します。
+開発環境にMySQLをインストールします。
 
 MySQLのインストールとJDBCドライバの取得についてはMySQLの次のサイト等を参考にして下さい。
 
 * <http://dev.mysql.com/doc/refman/5.1/ja/linux-rpm.html>
-* <http://downloads.mysql.com/archives.php?p=mysql-connector-java-5.1&v=5.1.13>
 
 MySQLのインストールが完了したら、Asakusa Frameworkの開発に使用するMySQLユーザとデータベースを作成します。  
 後述するMavenアーキタイプから生成するアプリケーション開発用プロジェクトでは、デフォルトのデータベース名とユーザ名、パスワードはそれぞれ「asakusa」を使用します。
@@ -109,14 +108,6 @@ $ source ~/.bash_profile
 
 開発環境にEclipse等のIDE環境を使う場合は、上記の環境変数が適用されたシェルから起動してください。  
 IDEをデスクトップから起動する場合は一旦ログアウトし、再ログインしてからIDEを起動してください。
-
-### MavenローカルリポジトリにJDBCドライバを追加
-MavenローカルリポジトリにJDBCドライバを追加します。  
-ダウンロードしたMySQLのJDBCドライバのファイルをカレントディレクトリに置いて以下のコマンドを実行します。
-```sh
-$ mvn install:install-file -DgroupId=mysql -DartifactId=mysql-connector-java \
-   -Dversion=5.1.13 -Dpackaging=jar -Dfile=mysql-connector-java-5.1.13-bin.jar
-```
 
 ## Asakusa Frameworkのセットアップと実行
 ### アプリケーション開発用プロジェクト作成
