@@ -26,6 +26,7 @@ Asakusaユーザ作成後、sshをパスフレーズ無しで実行出来るよ�
 ```sh 
 $ ssh-keygen -t dsa -P '' -f ~/.ssh/id_dsa 
 $ cat ~/.ssh/id_dsa.pub >> ~/.ssh/authorized_keys
+$ chmod 600 ~/.ssh/authorized_keys
 ```
 
 ### Java/Hadoopのインストール
