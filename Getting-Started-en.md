@@ -26,6 +26,7 @@ After creating asakusa user, setup ssh so that you can ssh to the localhost with
 ```sh 
 $ ssh-keygen -t dsa -P '' -f ~/.ssh/id_dsa 
 $ cat ~/.ssh/id_dsa.pub >> ~/.ssh/authorized_keys
+$ chmod 600 ~/.ssh/authorized_keys
 ```
 
 ### Install Java and Hadoop
@@ -39,12 +40,11 @@ Check you can execute hadoop sample jobs correctly under stand-alone mode by asa
 We'll use hadoop stand-alone mode from here. If you are executing hadoop in pseudo-distributed mode, please change it to stand-alone mode before continuing.
 
 ### Install MySQL and create a user
-Install MySQL on development environment. Then download JDBC driver for MySQL from MySQL site.
+Install MySQL on development environment.
 
 Please refer how to install MySQL and how to download MySQL JDBC driver at MySQL site.
 
 * <http://dev.mysql.com/doc/refman/5.1/ja/linux-rpm.html>
-* <http://downloads.mysql.com/archives.php?p=mysql-connector-java-5.1&v=5.1.13>
 
 After installing MySQL, create a MySQL user and a database for using with Asakusa framework.
 An application development project, which will be created Maven archetype which is described in details following text, uses "asakusa" for default database name, user name and password.
@@ -110,14 +110,6 @@ $ source ~/.bash_profile
 
 If you use an IDE such as Eclipse for development, execute it from the shell which set above environment variables. 
 If you execute an IDE from desktop icon, you should logout then login once before doing that.
-
-### Add JDBC driver to Maven local repository
-Add JDBC driver to Maven local repository.
-Move MySQL JDBC driver file you've downloaded above on current directory, then execute following commands.
-```sh
-$ mvn install:install-file -DgroupId=mysql -DartifactId=mysql-connector-java \
-   -Dversion=5.1.13 -Dpackaging=jar -Dfile=mysql-connector-java-5.1.13-bin.jar
-```
 
 ## Asakusa framework setup and execution
 ### Create an project for application development
