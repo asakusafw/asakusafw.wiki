@@ -25,3 +25,18 @@ Asakusa Frameworkの対応プラットフォームは以下の通りです。
 <tr><td>Java</td><td>BuildSystem</td><td>Apache Maven 3.0.3</td></tr>
 </tbody>
 </table>
+
+このほか、開発環境上では以下の環境で動作することが報告されています。
+
+<table>
+<thead>
+<tr><th>種類</th><th>名称</th><th>バージョン</th></tr>
+</thead>
+<tbody>
+<tr><td>OS</td><td>Ubuntu Linux</td><td>10.10</td></tr>
+<tr><td>OS</td><td>MacOS</td><td>10.6</td></tr>
+<tr><td>DBMS</td><td>MySQL Server</td><td>5.1.56</td></tr>
+<tr><td>DBMS</td><td>MySQL Server</td><td>5.5</td></tr>
+<tr><td>Java</td><td>Hadoop</td><td>Cloudera CDH3 Update0</td></tr>
+</tbody>
+</table>
