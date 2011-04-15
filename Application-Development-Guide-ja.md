@@ -1,4 +1,3 @@
-
 #Application Development Guide (ja)
 
 #目次
@@ -1366,7 +1365,7 @@ Asakusa Frameworkが提供するアプリケーション開発用アーキタイ
 $ mvn clean package
 ```
 
-Maven実行時に、コンパイルフェーズにてフロー部品クラス、ジョブフロークラスをコンパイルする時に以下のようなワーニングメッセージが出力されますが、このメッセージは無視してください。
+Maven実行時に、コンパイルフェーズにてフロー部品クラス、ジョブフロークラスをコンパイルする時に以下例のように演算子ファクトリクラスのシンボルが見つからない旨のワーニングメッセージが出力されますが、このメッセージは無視してください。
 ```
 [WARNING] ... src/main/java/example/flowpart/ExFlowPart.java:[20,23] シンボルを見つけられません。
 シンボル: クラス ExOperatorFactory
