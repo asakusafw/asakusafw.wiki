@@ -1,3 +1,4 @@
+
 #Application Development Guide (ja)
 
 #目次
@@ -1365,7 +1366,13 @@ Asakusa Frameworkが提供するアプリケーション開発用アーキタイ
 $ mvn clean package
 ```
 
-ビルドに成功すると、以下のディレクトリにバッチコンパイル結果のアーカイブファイルが生成されます。
+Maven実行時に、コンパイルフェーズにてフロー部品クラス、ジョブフロークラスをコンパイルする時に以下のようなワーニングメッセージが出力されますが、このメッセージは無視してください。
+```
+[WARNING] ... src/main/java/example/flowpart/ExFlowPart.java:[20,23] シンボルを見つけられません。
+シンボル: クラス ExOperatorFactory
+```
+
+Mavenの「BUILD SUCCESS」が出力されればバッチコンパイルは成功です。バッチコンパイルが完了すると以下のディレクトリにバッチコンパイル結果のアーカイブファイルが生成されます。
 
 * <プロジェクトのルート>/target/${artifactid}-batchapps-${version}.jar
   * ${artifactid}-batchapps-${version}.jarはAsakusaのアプリケーションを動作させるHadoopクラスター上でjarを展開して配置します。詳しくは「[[Deployment Guide]]」を参照して下さい。
