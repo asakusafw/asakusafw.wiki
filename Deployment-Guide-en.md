@@ -1,57 +1,58 @@
-#Deployment Guide (ja)
 
-#目次
-* [1. この文書について](#chapter_1)
-* [2. HadoopクラスターとDBサーバの準備](#chapter_2)
-* [3. デプロイに使用するファイル](#chapter_3)
-* [4. Asakusa Frameworkのデプロイ](#chapter_4)
-* [5. サンプルアプリケーションのデプロイと動作確認](#chapter_5)
-* [6. 開発環境で作成したバッチアプリケーションのデプロイと動作確認](#chapter_6)
+#Deployment Guide (en)
 
-#<a name="chapter_1"></a>1. この文書について
-本文書は、Asakusa FrameworkとバッチアプリケーションをHadoopクラスター上にデプロイする手順について解説します。
+#Table of Contents
+* [1. About this document](#chapter_1)
+* [2. Preparing the Hadoop cluster and DB server](#chapter_2)
+* [3. Files used to deploy] (#chapter_3)
+* [4. Asakusa Framework Deployment](#chapter_4)
+* [5. Deploying the sample application and test it] (#chapter_5)
+* [6. Deploying the batch application made in development environment and test it] (#chapter_6)
 
-#<a name="chapter_2"></a>2. HadoopクラスターとDBサーバの準備
-Asakusa Framework本体とバッチアプリケーションをデプロイするためのHadoopクラスターを用意します。また、Asakusa ThunderGate（以下「ThunderGate」）がデータの入出力を行う対象とするDBサーバを用意します。このDBサーバを本資料では「データベースノード」とよびます。
+#<a Name="chapter_1"></a>1. About This Document
+This document explains how to deploy Asakusa Framework and batch applications on the Hadoopcluster.
 
-Hadoopクラスターのいずれかのサーバ（通常マスターノード）に、ThunderGateのコンポーネントのうち「Extractor」「Collector」と呼ばれる、DFS(HDFS)に対する入出力処理を行うコンポーネントをインストールします。「Extractor」「Collector」をインストールするサーバを本資料では「Hadoopクライアントノード」とよびます。
+#<a Name="chapter_2"></a>2. Preparing the DB server and Hadoop clusters
+Prepare a Hadoop cluster for deploying Asakusa framework and batch applications into.And prepare a DB server from/to which Asakusa ThunderGate (we will call it ThunderGate from here) imports and exports data.We will name this DB server database node.
 
-Asakusa Frameworkのデプロイを行う前に、Hadoopクラスターとデータベースノードに対して次の環境構築が行われていることを確認してください。なお、各ソフトウェアの対応バージョンについては[[Target Platform ja]]を参照してください。
+Install Extractor and Collector components of ThunderGate into one of the server in HDFS cluster. Usually we install them into master node.In this document we will call the server Hadoop client node.
 
-##2.1. Hadoopクラスターの環境構築
-Hadoopクラスターに対して以下の環境構築を実施し、動作確認を行ってください。
+Befor deploying Asakusa framework, you should configure some settings on the Hadoop cluster and the database node. As for supported versions of softwares, Please refer to [[Target Platform en]] 
 
-* Asakusa管理用のOSユーザ(以下ASAKUSA_USER)を作成する。
-* Hadoopのインストールを行い、完全分散モードの設定を行う。。
-* ASAKUSA_USERから完全分散モードでHadoopのサンプルジョブを実行し、正常に動作することを確認する。
- 
-##2.2. データベースノード
-データベースノードに対して以下の環境構築を実施し、動作確認を行ってください。
+##2.1. Configure a Hadoop cluster environment
+Please configure a Hadoop cluster environment and check its operations.
 
-* Asakusa管理用のOSユーザ(以下ASAKUSA_USER)を作成する。HadoopクラスターとデータベースノードのASAKUSA_USERは同一ユーザ名で作成してください。
-* MySQL Serverのインストールと動作確認を行う。
-* データベースノードのASAKUSA_USERからHadoopクライアントノードのASAKUSA_USERに対してパスフレーズ無しでsshの実行を可能とする。
+* Create new os user, ASAKUSA_USER
+* Install Hadoop and start it in fully-distributed.
+* Execute Hadoop's sample job as ASAKUA_USER in fully-distributed mode, and check the operation works correctly.
 
-#<a name="chapter_3"></a>3. デプロイに使用するファイル
-Asakusa Framework本体とバッチアプリケーションのデプロイ作業を行うにあたって、以下のファイルを用意します。
+##2.2. Database node
+Set up database node as following description and check its operation.
 
-##3.1. Asakusa Framworkのデプロイに必要なファイル
-Asakusa Frameworkのデプロイ対象ファイル一式はGitHub上のソースから作成する必要があります。
+* Create new OS user, ASAKUSA_USER. You should use the same name for Hadoop cluster and database node.
+* Install MySQL server and check its operation.
+* Check you can ssh from database node to Hadoop client node as ASAKUSA_USER without inputting pass phrase.
 
-以下の作業はAsakusa Frameworkの開発環境と同じバージョンのMavenが必要です。開発環境上にて作業することを推奨します。
+#<a Name="chapter_3"></ a>3. Files used to deploy
+You should prepare following files for deploying Asakusa framework and batch applications.
 
-###3.1.1. Asakusa Frameworkのソースアーカイブを取得
-Asakusa FrameworkのGitHubリポジトリ(<https://github.com/asakusafw/asakusafw>)から、Asakusa Frameworkのソースアーカイブを取得します。
+##3.1. Files needed for deploying Asakusa framework
+You shuold make files for a deployment of Asakusa framework from the source code on GitHub.
 
-以下はwgetを使ってAsakusa Framework ver0.1.0を取得する例です。
-```sh
+To do following work, you need Maven that is the same version of it you need in development envrionment.So we recommend that you work in the development environment.
+
+### 3.1.1. Get the source archive of Asakusa Framework
+Get a source archive from the GitHub repository of Asakusa Framework (<https://github.com/asakusafw/asakusafw>)
+
+Following is the example to get the Asakusa Framework Ver. 0.10 with wget command.
+```Sh
 $ wget --no-check-certificate https://github.com/asakusafw/asakusafw/zipball/0.1.0
 ```
 
-###3.1.2. Asakusa Frameworkのビルド
-アーカイブを展開し、アーカイブに含まれるプロジェクト「asakusa-aggregator」のpom.xmlに対してinstallフェーズを実行し、Asakusa Frameworkの全モジュールをビルドします。
+###3.1.2. Building Asakusa Framework
+Expand the archive. Then run install phase on the project Asakusa aggreagor pom.xml. By doing this, it builds whole Asakusa Framework modules.
 
-以下の例に沿ってビルドを実施して下さい。「BUILD SUCCESS」が出力されることを確認してください。
+Execute the build by following example. You'll see the message "BUILD SUCCESS" if you succeed.
 ```sh
 $ unzip asakusafw-asakusafw-*.zip
 $ cd asakusafw-asakusafw-*/asakusa-aggregator
@@ -63,10 +64,10 @@ $ mvn clean install -Dmaven.test.skip=true
 [INFO] ------------------------------------------------------------------------
 ```
 
-###3.1.3. Asakusa Frameworkのデプロイアーカイブ生成
-アーカイブに含まれるプロジェクト「asakusa-distribution」のpom.xmlに対してassebmbly:singleゴールを実行し、Hadoopクラスターにデプロイするアーカイブファイルを作成します。
+###3.1.3. Building an arhive of Asakusa Framework for deployment
+Run the assembly:single goal in the project asakusa-distribution pom.xml. It will build an archive file for the deployment into Hadoop cluster. 
 
-以下の例に沿ってビルドを実施して下さい。「BUILD SUCCESS」が出力されることを確認してください。
+Execute the build as following example. Check the message "BUILD SUCCESS" in the output.
 ```sh
 $ cd ../asakusa-distribution
 $ mvn clean assembly:single
@@ -77,53 +78,53 @@ $ mvn clean assembly:single
 [INFO] ------------------------------------------------------------------------
 ```
 
-###3.1.4. デプロイアーカイブの確認
-「asakusa-distribution」のtagetディレクトリ配下に、以下のファイルが作成されていることを確認します。
+### 3.1.4. Check the archive for deployment
+Check you have the files listed below in the target directory under the asakusa-distribution. 
 
 * 1.asakusa-distribution-${version}-prod-hc.tar.gz
-    * HadoopクラスターのHadoopクライアントノードに展開するアーカイブ。
+    * Archive file to extract in Hadoop client node.
 * 2.asakusa-distribution-${version}-prod-db.tar.gz
-    * データベースノードに展開するアーカイブ。
+    * Archive file to extract in the database node.
 
-また、targetディレクトリには以下のファイルも作成されますが本資料による手順では使用しません。
+In addition, following files will be created in target directory, but we will not use those.
 
 * 3.asakusa-distribution-${version}-prod-cleaner.tar.gz
-    * Asakusa Frameworkが提供するクリーニングツールのデプロイに使用するアーカイブ
+    * Archive file to deploy cleaning tool of Asakusa framework
 * 4.asakusa-distribution-${version}-dev.tar.gz
-    * Asakusa Frameworkの開発環境のインストールに使用するアーカイブ
+    * Archive to install Asakusa framework development environment.
 
-##3.2. バッチアプリケーションのデプロイに必要なファイル
-以下のファイル一式は、アプリケーション開発者が開発環境上で作成／用意します。
+##3.2. Files needed to deploy batch applications
+Application developers will create or prepare following files in development environment
 
-* 1.バッチコンパイルにより生成したバッチアプリケーションのjarファイル（「${artifactid}-batchapps-${version}.jar」）
-    * 開発環境上でバッチコンパイルを実行すると、ワークスペース上の「target」配下に作成されます。
-    * 詳しくは[[Application Development Guide (ja)]]の「7.4. バッチのビルド」を参照してください。
-* 2.アプリケーション共通ライブラリ
-    * バッチアプリケーションで使用する共通ライブラリ（Hadoopによって提供されているライブラリ以外のもの、例えばApache Commons Lang等）が必要な場合はそのjarファイルを用意します。
-* 3.アプリケーション用テーブルDDL
-    * アプリケーションの初期セットアップに使用するDDL。データベースノード上のDBMSに適用する。
+* 1. ${artifactid}-batchapps-${version}.jar
+    * Batch application's jar file. Created under target directory in work space after compiling batches
+    * Details are in [[Application Development Guide (ja)]]. See "7.4. Batch Build" for more information.
+* 2.Application common library
+    * Shared libraries used by batch applications (Non-Hadoop libraries. For example, Apache Commons Lang, etc.) Only if your application needs them.
+3. DDLs for tables Application use
+    * DDL for application initialization. Applied to DBMS on database node.
 
-#<a name="chapter_4"></a>4. Asakusa Frameworkのデプロイ
-Asakusa FrameworkをHadoppクラスターとデータベースノードにデプロイします。
+#<a Name="chapter_4"></a>4. Asakusa Framework Deployment
+Deploy Asakusa framework into Hadoop cluster and database node.
 
-**なお、本資料中の以降の手順は、指定がない限り「ASAKUSA_USER」で実施してください。**
+** In the remaining steps in this document, please execute commands using "ASAKUSA_USER" unless otherwise specified. **
 
-##4.1. HadoopクライアントノードへAsakusa Frameworkをデプロイ
-Hadoopのクライアントノード上にAsakusa Frameworkをデプロイします。
+##4.1. Deploy Asakusa framework into Hadoop client node
+Deploy Asakua framework into Hadoop client node.
 
-1. ASAKUSA_USERの~/.bash_profileに環境変数HADOOP_HOME, ASAKUSA_HOMEを追加します。
+1. Add environment variables, HADOOP_HOME and ASAKUSA_HOME, into ASAKUSA_USER's ~/.bash_profie
 ```sh
-export ASAKUSA_HOME=$HOME/asakusa
+export ASAKUSA_HOME="$HOME/asakusa"
 export HADOOP_HOME=/usr/lib/hadoop
 ```
-    * 以降の手順ではASAKUSA_HOMEに「$HOME/asakusa」を指定するものとします。
+    * We suppose you use "$HOME/asakusa" for ASAKUSA_HOME in following steps.
 
-2. 1で追加した環境変数をシェルに反映します。
-```
-$ source ~/.bash_profile
+Load the settings into current shell environment.
+```sh
+$ Source ~/.bash_profile
 ```
 
-3. ASAKUSA_HOMEディレクトリを作成し、ASAKUSA_HOME配下にHadoopクライアントノード用アーカイブ「asakusa-distribution-${version}-prod-hc.tar.gz」を解凍します。解凍後、ASAKUSA_HOME配下の*.shに実行権限を追加します。
+3. Create a directory ASAKUSA_HOME. Then extract the archive file named "asakusa-distribution-${version}-prod-hc.tar.gz" for Hadoop client node in ASAKUSA_HOME.After extracting, add execution permission to *.sh files in ASAKUSA_HOME.
 ```sh
 $ mkdir $ASAKUSA_HOME
 $ mv asakusa-distribution-*-prod-hc.tar.gz $ASAKUSA_HOME
@@ -132,139 +133,139 @@ $ tar -xzf asakusa-distribution-*-prod-hc.tar.gz
 $ find $ASAKUSA_HOME -name "*.sh" | xargs chmod u+x
 ```
 
-4. $ASAKUSA_HOME/bulkloader/bin/bulkloader_hc_profile を$HOMEに移動します。
+4. Move $ASAKUSA_HOME/bulkloader/bin/bulkloader_hc_profile to $HOME
 ```sh
 $ mv $ASAKUSA_HOME/bulkloader/bin/.bulkloader_hc_profile $HOME
 ```
 
-5. $HOME/.bulkloader_hc_profileを編集し、以下の変数を環境に合わせて設定します。
+5. Edit $HOME/.bulkloader_hc_profile to add following variables
 ```sh
 export ASAKUSA_HOME=$HOME/asakusa
 export JAVA_HOME=/usr/java/default
 export HADOOP_HOME=/usr/lib/hadoop
 ```
 
-6. $ASAKUSA_HOME/bulkloader/conf/bulkloader-conf-hc.propertiesを編集します。
+6. Edit $ASAKUSA_HOME/bulkloader/conf/bulkloader-conf-hc.properties
 ```sh
 hdfs-protocol-host=hdfs://(MASTERNODE_HOSTNAME):8020
 ```
-    * 「hdfs-protocol-host」を$HADOOP_HOME/conf/core-site.xml の fs.default.name と同じ値に変更します。
+    * For hdfs-protocol-host, Use the same value as fs.dfault.name in $HADOOP_HOME/conf/core-site.xml
 
-7. Hadoopバルクローダ用ログ設定ファイルを編集します。$ASAKUSA_HOME/bulkloader/conf/log4j.xmlを編集し、任意のログディレクトリを指定します。
-    * ログファイル名は「${logfile.basename}.log」のままとしてください。
+7. Edit the log configuration files for Hadoop bulk loader. Edit $ASAKUSA_HOME/bulkloader/conf/log4j.xml to specify the log directory of your choice.
+    * Do not change the log file name "${logfile.basename}.log"
 
-8. 7で指定したログディレクトリを作成します。ログディレクトリはASAKUSA_USERが書き込み可能である必要があります。
+8. Create a log directory specified in 7. The log directory must be writeable by ASAKUSA_USER.
 ```sh
 $ mkdir $ASAKUSA_HOME/logs
 ```
 
-##4.2. データベースノードへAsakusa Frameworkをデプロイ
-データベースノード上にAsakusa Frameworkをデプロイします。
+##4.2. Deploy Asakusa framework to database node
+Deploy Asakusa framework to database node.
 
-1. ASAKUSA_USERの~/.bash_profileに環境変数ASAKUSA_HOMEを追加します。
+1. Add the environment variable ASAKUSA_HOME to ~/.bash_profile of ASAKUSA_USER
 ```sh
 export ASAKUSA_HOME=$HOME/asakusa
 ```
 
-2. 1で追加した環境変数をシェルに反映します。
-```sh
-$ source ~/.bash_profile
-```
+2. Will be reflected in the shell environment variables that you added in 1.
+`` `Sh
+$ Source ~ /. Bash_profile
+`` `
 
-3. ASAKUSA_HOMEディレクトリを作成し、ASAKUSA_HOME配下にデータベースノード用アーカイブ「asakusa-distribution-${version}-prod-db.tar.gz」を解凍します。解凍後、ASAKUSA_HOME配下の*.shに実行権限を追加します。
-```sh
-$ mkdir $ASAKUSA_HOME
-$ mv asakusa-distribution-*-prod-db.tar.gz $ASAKUSA_HOME
-$ cd $ASAKUSA_HOME
-$ tar -xzf asakusa-distribution-*-prod-db.tar.gz
-$ find $ASAKUSA_HOME -name "*.sh" | xargs chmod u+x
-```
+3. Create a directory ASAKUSA_HOME, ASAKUSA_HOME archive database node under "asakusa-distribution-$ {version}-prod-db.tar.gz" Unzip.After thawing, ASAKUSA_HOME underlying execute permission to add the *. sh.
+`` `Sh
+$ Mkdir $ ASAKUSA_HOME
+$ Mv asakusa-distribution-*- prod-db.tar.gz $ ASAKUSA_HOME
+$ Cd $ ASAKUSA_HOME
+$ Tar-xzf asakusa-distribution-*- prod-db.tar.gz
+$ Find $ ASAKUSA_HOME-name "*. sh" | xargs chmod u + x
+`` `
 
-4. $ASAKUSA_HOME/bulkloader/bin/.bulkloader_db_profile を$HOMEに移動します。
-```sh
-$ mv $ASAKUSA_HOME/bulkloader/bin/.bulkloader_db_profile $HOME
-```
+4. $ ASAKUSA_HOME / bulkloader / bin / .bulkloader_db_profile to go to $ HOME.
+`` `Sh
+$ Mv $ ASAKUSA_HOME / bulkloader / bin / .bulkloader_db_profile $ HOME
+`` `
 
-5. $HOME/.bulkloader_db_profileを編集し、以下の変数を環境に合わせて設定します。
-```sh
-export ASAKUSA_HOME=$HOME/asakusa
-export JAVA_HOME=/usr/java/default
-```
+5. $ HOME / .bulkloader_db_profile edit and set the following variables to match your environment.
+`` `Sh
+export ASAKUSA_HOME = $ HOME / asakusa
+export JAVA_HOME = / usr / java / default
+`` `
 
-6. $ASAKUSA_HOME/bulkloader/conf/bulkloader-conf-db.propertiesを編集し、以下のプロパティを環境に合わせて設定します。
-```
-hadoop-cluster.host=(HADOOP_MASTER_NODE_HOSTNAME)
-hadoop-cluster.user=(ASAKUSA_USER)
+6. $ ASAKUSA_HOME / bulkloader / conf / bulkloader-conf-db.properties edit and set the following properties for your environment.
+`` `
+hadoop-cluster.host = (HADOOP_MASTER_NODE_HOSTNAME)
+hadoop-cluster.user = (ASAKUSA_USER)
 
-import.tsv-create-dir=/var/tmp/asakusa/importer
-import.extractor-shell-name=asakusa/bulkloader/bin/extractor.sh
+import.tsv-create-dir = / var / tmp / asakusa / importer
+import.extractor-shell-name = asakusa / bulkloader / bin / extractor.sh
 
-export.tsv-create-dir=/var/tmp/asakusa/exporter
-export.collector-shell-name=asakusa/bulkloader/bin/collector.sh
-```
-    * 「hadoop-cluster.host」にHadoopクライアントノードのホスト名を指定します
-    * 「hadoop-cluster.user」にASAKUSA_USERの値を指定します。
-    * 「import.tsv-create-dir」「export.tsv-create-dir」に任意のディレクトリパスを指定します。注意点は手順9を参照してください。
-    * 「import.extractor-shell-name」「export.collector-shell-name」はHadoopクライアントノードの$ASAKUSA_HOMEを「$HOME/asakusa」以外に指定した場合のみ変更が必要です。
-        * extractor.sh/collector.shのパスを絶対パス、もしくは$HOMEからの相対パスで指定します。
+export.tsv-create-dir = / var / tmp / asakusa / exporter
+export.collector-shell-name = asakusa / bulkloader / bin / collector.sh
+`` `
+    * "Hadoop-cluster.host" to specify the hostname of the client node Hadoop
+    * "Hadoop-cluster.user" to specify the value of ASAKUSA_USER.
+    * "Import.tsv-create-dir" "export.tsv-create-dir" specifies the path to any directory.Please refer to the note in step 9.
+    * "Import.extractor-shell-name" "export.collector-shell-name" $ 窶銀帰SAKUSA_HOME a client node of the Hadoop "$ HOME / asakusa" must be changed only if other than specified.
+        * Extractor.sh / collector.sh absolute path, or the path specified in $ HOME relative.
 
-7. Hadoopバルクローダ用ログ設定ファイルを編集します。$ASAKUSA_HOME/bulkloader/conf/log4j.xmlを編集し、任意のログディレクトリを指定します。
+7. Edit the configuration files for Hadoop bulk loader log.$ ASAKUSA_HOME/bulkloader/conf/log4j.xml Edit to specify the log directory of your choice.
 
-8. 7で指定したログディレクトリを作成する。ログディレクトリはASAKUSA_USERが書き込み可能である必要があります。
-```sh
-$ mkdir $ASAKUSA_HOME/logs
-```
+8. Create a log directory specified in 7.ASAKUSA_USER log directory must be writeable.
+`` `Sh
+$ Mkdir $ ASAKUSA_HOME / logs
+`` `
 
-9. 6の「import.tsv-create-dir」,「export.tsv-create-dir」で指定したディレクトリを作成します。これらのディレクトリのパーミッションはASAKUSA_USERとMySQL実行ユーザの両ユーザが読み込み、書き込み可能な権限を設定します。この作業は必要に応じてrootで（もしくはsudoを使って）実施してください。
-```sh
-$ mkdir -p -m 777 /var/tmp/asakusa/importer
-$ mkdir -p -m 777 /var/tmp/asakusa/exporter
-$ chown -R mysql:mysql /var/tmp/asakusa
-```
+9. The 6 "import.tsv-create-dir", "export.tsv-create-dir" to create the directory specified.These directory permissions ASAKUSA_USER both users and read the user running MySQL, set the write permissions.This work is needed in the root (or using sudo), please conduct.
+`` `Sh
+$ Mkdir-p-m 777 / var / tmp / asakusa / importer
+$ Mkdir-p-m 777 / var / tmp / asakusa / exporter
+$ Chown-R mysql: mysql / var / tmp / asakusa
+`` `
 
-#<a name="chapter_5"></a>5. サンプルアプリケーションのデプロイと動作確認
-Asakusa Frameworkが提供するアプリケーション開発用アーキタイプから生成したプロジェクトに含まれるサンプルアプリケーションをexperimental.shで実行し、Asakusaで作成したMapReduceアプリケーションとThunderGateの一連の動作を確認します。
+# <a Name="chapter_5"> </ a> 5. Sample application is deployed and tested
+Asakusa Framework sample application included in the application development projects generated from the archetype provided experimental.sh run, Asakusa MapReduce was created by the application and check the sequence of actions ThunderGate.
 
-本章の実施は任意ですが、Asakusa Frameworkが正常にデプロイ出来ていることを確認するため、実施することを推奨します。  
-なお本章の手順を実施する場合、本番環境用のアプリケーションプロジェクトとは別にアーキタイプからプロジェクトを作成し、サンプルアプリケーションのみが存在する状態でバッチコンパイルしたものをデプロイすることを推奨します。
+Implementation of this chapter is optional, Asakusa Framework is made to ensure that deployed successfully, it is recommended that you perform.  
+The steps in this chapter when conducting projects and applications for production from the archetype to create a separate project, we recommend that you deploy the compiled application only in the presence of a batch sample.
 
-##5.1. Hadoopクライアントノードへサンプルアプリケーションをデプロイ
+-------------------------------------------------------[ 5] [1] Deploying the sample application to the client node Hadoop
 
-1. サンプルアプリケーションのアプリケーションファイルを「$ASAKUSA_HOME/batchapps」配下に配置します。以下はサンプルプロジェクト「batchapp」上でバッチコンパイルしたjarファイルを$HOME/workに配置した状態でアプリケーションをデプロイする例です。
-```sh
-$ mv batchapp-batchapps-*.jar $ASAKUSA_HOME/batchapps
-$ cd $ASAKUSA_HOME/batchapps
-$ jar -xf batchapp-batchapps-*.jar
-```
+1. Sample application's application file "$ ASAKUSA_HOME / batchapps" put under.The following is a sample project "batchapp" batch compiled on the jar file $ HOME / work is an example of deploying an application in place.
+`` `Sh
+$ Mv batchapp-batchapps-*. jar $ ASAKUSA_HOME / batchapps
+$ Cd $ ASAKUSA_HOME / batchapps
+$ Jar-xf batchapp-batchapps-*. jar
+`` `
 
-**注意：**デプロイ対象とするjarファイルを間違えないようにしてください。デプロイ対象ファイルは「${artifactId}-**batchapps**-{version}.jar」のようにアーティファクトIDの後に「**batchapps**」が付くjarファイルです。
+** NOTE: ** please jar deploy target in the correct file.Deployment target file "$ {artifactId} -** batchapps **- {version}. Jar" artifact as ID after the "** batchapps **" stick jar file.
 
-例えばサンプルプロジェクト「batchapp」上でバッチコンパイルを行った場合、target配下には以下3つのファイルが作成されます。
+Sample projects such as "batchapp" Batch if compiled on, target file is created under the following three.
 
-* batchapp-{version}-sources.jar：デプロイ対象ファイルではありません。
-* batchapp-{version}.jar：デプロイ対象ファイルではありません。
-* **batchapp-batchapps-{version}.jar**：デプロイ対象ファイルです。
+* Batchapp-{version}-sources.jar: file is not being deployed.
+* Batchapp-{version}. Jar: file is not being deployed.
+* ** Batchapp-batchapps-{version}. Jar **: file is being deployed.
 
-##5.2. データベースノードへサンプルアプリケーションをデプロイ
+-------------------------------------------------------[ 5] [2] Node to deploy the sample application database
 
-1. サンプルアプリケーションのアプリケーションファイルを「$ASAKUSA_HOME/batchapps」配下に配置します。Hadoopクラスターへデプロイしたファイルと同じファイルを同様の手順で配置します。
-```sh
-$ mv batchapp-batchapps-*.jar $ASAKUSA_HOME/batchapps
-$ cd $ASAKUSA_HOME/batchapps
-$ jar -xf batchapp-batchapps-*.jar
-```
+1. Sample application's application file "$ ASAKUSA_HOME / batchapps" put under.Hadoop place in the same way you deploy the same files to the cluster.
+`` `Sh
+$ Mv batchapp-batchapps-*. jar $ ASAKUSA_HOME / batchapps
+$ Cd $ ASAKUSA_HOME / batchapps
+$ Jar-xf batchapp-batchapps-*. jar
+`` `
 
-2. $ASAKUSA_HOME/bulkloader/conf/[targetname]-jdbc.properties をコピーし、同ディレクトリにasakusa-jdbc.properties を作成します。
-```
-$ cp $ASAKUSA_HOME/bulkloader/conf/[targetname]-jdbc.properties \
-  $ASAKUSA_HOME/bulkloader/conf/asakusa-jdbc.properties 
-```
+2. $ ASAKUSA_HOME / bulkloader / conf / [targetname]-jdbc.properties copy the directory to create the asakusa-jdbc.properties.
+`` `
+$ Cp $ ASAKUSA_HOME / bulkloader / conf / [targetname]-jdbc.properties \
+  $ ASAKUSA_HOME / bulkloader / conf / asakusa-jdbc.properties 
+`` `
 
-3. サンプルアプリケーション用のデータベースを作成します。以下のSQLをMySQLに対して実行します。 
-```mysql
+3. Create a database for the sample application.Run the following SQL against MySQL. 
+`` `Mysql
 DROP DATABASE IF EXISTS asakusa;
 CREATE DATABASE asakusa DEFAULT CHARACTER SET utf8;
-GRANT ALL PRIVILEGES ON *.* TO 'asakusa'@'localhost'
+GRANT ALL PRIVILEGES ON *.* TO 'asakusa' @ 'localhost'
   IDENTIFIED BY 'asakusa' WITH GRANT OPTION;
 GRANT ALL PRIVILEGES ON *.* TO 'asakusa'@'%'
   IDENTIFIED BY 'asakusa' WITH GRANT OPTION;
@@ -272,174 +273,174 @@ GRANT ALL PRIVILEGES ON *.* TO 'asakusa'@'%'
 DROP TABLE IF EXISTS asakusa.EX1;
 CREATE TABLE asakusa.EX1 (
   SID BIGINT AUTO_INCREMENT,
-  VALUE  INT                   NULL,
-  STRING VARCHAR(255)          NULL,
-  VERSION_NO BIGINT            NULL,
-  RGST_DATETIME DATETIME       NULL,
-  UPDT_DATETIME DATETIME       NULL,
-  PRIMARY KEY (SID) ) type=InnoDB;
+  VALUE INT NULL,
+  STRING VARCHAR (255) NULL,
+  VERSION_NO BIGINT NULL,
+  RGST_DATETIME DATETIME NULL,
+  UPDT_DATETIME DATETIME NULL,
+  PRIMARY KEY (SID)) type = InnoDB;
 DROP TABLE IF EXISTS asakusa.EX1_RL;
 CREATE TABLE asakusa.EX1_RL (
   SID BIGINT PRIMARY KEY,
   JOBFLOW_SID BIGINT NULL
-) type=InnoDB;
+) Type = InnoDB;
 DROP TABLE IF EXISTS asakusa.EX1_RC;
 CREATE TABLE asakusa.EX1_RC (
-  SID BIGINT PRIMARY KEY ,
-  CACHE_FILE_SID VARCHAR(45) NULL ,
+  SID BIGINT PRIMARY KEY,
+  CACHE_FILE_SID VARCHAR (45) NULL,
   CREATE_DATE DATETIME NULL
-) type=InnoDB;
+) Type = InnoDB;
 
 TRUNCATE TABLE asakusa.EX1;
 INSERT INTO asakusa.EX1 (SID, VALUE, STRING, VERSION_NO, RGST_DATETIME, UPDT_DATETIME)
-  VALUES (1,111,'hoge1',null,null,null);
+  VALUES (1,111, 'hoge1', null, null, null);
 INSERT INTO asakusa.EX1 (SID, VALUE, STRING, VERSION_NO, RGST_DATETIME, UPDT_DATETIME)
-  VALUES (2,222,'fuga2',null,null,null);
+  VALUES (2,222, 'fuga2', null, null, null);
 INSERT INTO asakusa.EX1 (SID, VALUE, STRING, VERSION_NO, RGST_DATETIME, UPDT_DATETIME)
-  VALUES (3,333,'bar3',null,null,null);
+  VALUES (3,333, 'bar3', null, null, null);
 INSERT INTO asakusa.EX1 (SID, VALUE, STRING, VERSION_NO, RGST_DATETIME, UPDT_DATETIME)
-  VALUES (4,111,'hoge4',null,null,null);
+  VALUES (4,111, 'hoge4', null, null, null);
 INSERT INTO asakusa.EX1 (SID, VALUE, STRING, VERSION_NO, RGST_DATETIME, UPDT_DATETIME)
-  VALUES (5,222,'fuga5',null,null,null);
+  VALUES (5,222, 'fuga5', null, null, null);
 INSERT INTO asakusa.EX1 (SID, VALUE, STRING, VERSION_NO, RGST_DATETIME, UPDT_DATETIME)
-  VALUES (6,333,'bar6',null,null,null);
+  VALUES (6,333, 'bar6', null, null, null);
 INSERT INTO asakusa.EX1 (SID, VALUE, STRING, VERSION_NO, RGST_DATETIME, UPDT_DATETIME)
-  VALUES (7,111,'hoge7',null,null,null);
+  VALUES (7,111, 'hoge7', null, null, null);
 INSERT INTO asakusa.EX1 (SID, VALUE, STRING, VERSION_NO, RGST_DATETIME, UPDT_DATETIME)
-  VALUES (8,222,'fuga8',null,null,null);
+  VALUES (8,222, 'fuga8', null, null, null);
 INSERT INTO asakusa.EX1 (SID, VALUE, STRING, VERSION_NO, RGST_DATETIME, UPDT_DATETIME)
-  VALUES (9,444,'bar9',null,null,null);
--- END;
-```
+  VALUES (9,444, 'bar9', null, null, null);
+End
+`` `
 
-4. ThnderGate用の管理テーブル作成スクリプトを実行する。
-```
-$ cd $ASAKUSA_HOME/bulkloader/sql
-$ mysql -u asakusa -pasakusa -D asakusa < create_table.sql 
-$ mysql -u asakusa -pasakusa -D asakusa < insert_import_table_lock.sql
-```
-**※データベースノードとHadoopクライアントノードが同一ホストである場合は、以降の手順（手順5～手順8）は実施しないでください。**
+4. ThnderGate table creation scripts to run for the management.
+`` `
+$ Cd $ ASAKUSA_HOME / bulkloader / sql
+$ Mysql-u asakusa-pasakusa-D asakusa <create_table.sql 
+$ Mysql-u asakusa-pasakusa-D asakusa <insert_import_table_lock.sql
+`` `
+** The database node ※ Hadoop client node if the same host, the next steps (steps 5 through Step 8) Please do not conduct.**
 
-5. experimental.sh用hadoop_job_run用SSHブリッジスクリプト（$ASAKUSA_HOME/experimental/bin/hadoop_job_run_ssh_bridge.sh）をコピーする。
-```sh
-$ cp $ASAKUSA_HOME/experimental/bin/hadoop_job_run_ssh_bridge.sh \
-  $ASAKUSA_HOME/experimental/bin/hadoop_job_run.sh
-```
+5. Experimental.sh hadoop_job_run for SSH script for bridge ($ ASAKUSA_HOME / experimental / bin / hadoop_job_run_ssh_bridge.sh) to copy.
+`` `Sh
+$ Cp $ ASAKUSA_HOME / experimental / bin / hadoop_job_run_ssh_bridge.sh \
+  $ ASAKUSA_HOME / experimental / bin / hadoop_job_run.sh
+`` `
 
-6. 5でコピーしたhadoop_job_run.shを編集し、以下の項目を修正する。
-```sh
-REMOTE_HADOOP_JOB_RUN_SH=$ASAKUSA_HOME/experimental/bin/hadoop_job_run.sh
-SSHPATH=/usr/bin/ssh
-HCHOST=(MASTERNODE_HOSTNAME) <= Hadoopクライアントノードのホスト名を指定します
-HCUSER=(ASAKUSA_USER)
-```
+6. 5 hadoop_job_run.sh edit the copy, to modify the following items.
+`` `Sh
+REMOTE_HADOOP_JOB_RUN_SH = $ ASAKUSA_HOME / experimental / bin / hadoop_job_run.sh
+SSHPATH = / usr / bin / ssh
+HCHOST = (MASTERNODE_HOSTNAME) <= Hadoop specifies the host name of the client node
+HCUSER = (ASAKUSA_USER)
+`` `
 
-7. 6で編集したhadoop_job_run.sh からexperimental.sh用clean_hadoop_work用SSHブリッジスクリプトを作成する。
-```sh
-$ cp $ASAKUSA_HOME/experimental/bin/hadoop_job_run.sh \
-  $ASAKUSA_HOME/experimental/bin/clean_hadoop_work.sh
-```
+7. 6 hadoop_job_run.sh edited by SSH from experimental.sh for writing scripts for clean_hadoop_work bridge.
+`` `Sh
+$ Cp $ ASAKUSA_HOME / experimental / bin / hadoop_job_run.sh \
+  $ ASAKUSA_HOME / experimental / bin / clean_hadoop_work.sh
+`` `
 
-8. 7でコピーしたclean_hadoop_work.shを編集し、以下の項目を修正する。
-```sh
-REMOTE_HADOOP_JOB_RUN_SH=$ASAKUSA_HOME/experimental/bin/clean_hadoop_work.sh
-```
+8. 7 clean_hadoop_work.sh copied in the edit, and fix the following items.
+`` `Sh
+REMOTE_HADOOP_JOB_RUN_SH = $ ASAKUSA_HOME / experimental / bin / clean_hadoop_work.sh
+`` `
 
-##5.3. サンプルアプリケーションの実行
-デプロイしたサンプルアプリケーションを実行し、正常に動作することを確認します。
+# # 5.3. Running the Sample Application
+Run the sample application deployed to verify that it works properly.
 
-1. サンプルアプリケーション用のexperimental.shを実行
-```
-$ sh $ASAKUSA_HOME/batchapps/ex/bin/experimental.sh
-```
+1. Run the sample application experimental.sh
+`` `
+$ Sh $ ASAKUSA_HOME / batchapps / ex / bin / experimental.sh
+`` `
 
-2. experimental.shが正常終了し、MySQLのテーブル「asakusa.EX1」に含まれる数件のレコードについてVALUEの値とUPDT_DATETIMEが更新されていれば成功です。
+2. Experimental.sh successful completion, MySQL table "asakusa.EX1 "On the number of records contained in the value of the VALUE If successful UPDT_DATETIME has been updated.
 
-#<a name="chapter_6"></a>6. 開発環境で作成したバッチアプリケーションのデプロイと動作確認
-開発環境で作成したバッチアプリケーションのデプロイと動作確認を行います。基本的には「5. サンプルアプリケーションのデプロイと動作確認」と同様の手順でデプロイしますが、一部アプリケーション毎に固有の手順があるため以下手順を確認し、デプロイ作業を実施してください。
+# <a Name="chapter_6"> </ a> 6. Batch application is deployed and tested in a development environment created
+Confirm the action created by the batch application deployment and development environment.Basically, "5. Deploying the sample application and tested ", but to deploy a similar procedure, check the following steps for each application there are some specific steps, please perform deployment tasks.
 
-##6.1. Hadoopクライアントノードへバッチアプリケーションをデプロイ
+-------------------------------------------------------[ 6] [1] Batch application is deployed to the client node Hadoop
 
-1. バッチアプリケーションのアプリケーションファイルを「$ASAKUSA_HOME/batchapps」配下に配置します。以下はバッチアプリケーションプロジェクト「abcapp」上でバッチコンパイルしたjarファイルを$HOME/workに配置した状態でアプリケーションをデプロイする例です。
-```sh
-$ mv abcapp-batchapps-*.jar $ASAKUSA_HOME/batchapps
-$ cd $ASAKUSA_HOME/batchapps
-$ jar -xf abcapp-batchapps-*.jar
-```
+1. Application files batch applications "$ ASAKUSA_HOME / batchapps" put under.Here バッチアプリケーションプロジェクト "abcapp" batch compiled jar file on $ HOME / work is an example of deploying an application in place.
+`` `Sh
+$ Mv abcapp-batchapps-*. jar $ ASAKUSA_HOME / batchapps
+$ Cd $ ASAKUSA_HOME / batchapps
+$ Jar-xf abcapp-batchapps-*. jar
+`` `
 
-2. アプリケーション共通ライブラリを配置します。バッチアプリケーションで使用する共通ライブラリ（Hadoopによって提供されているライブラリ以外のもの、例えばApache Commons Lang等）を使用している場合、jarファイルを $ASAKUSA_HOME/ext/lib ディレクトリに配置します。以下はApache Commons Langを配置する例です。
-```sh
-$ cp commons-lang-2.6.jar $ASAKUSA_HOME/ext/lib
-```
+2. Deploy the application common library.Common library for use in batch applications (Hadoop other than that provided by the library, such as Apache Commons Lang, etc.) If you are using, jar files to $ ASAKUSA_HOME / ext / lib directory and place.Here is an example to place the Apache Commons Lang.
+`` `Sh
+$ Cp commons-lang-2.6.jar $ ASAKUSA_HOME / ext / lib
+`` `
 
-**注意：**手順1において、デプロイ対象とするjarファイルを間違えないようにしてください。デプロイ対象ファイルは「${artifactId}-**batchapps**-{version}.jar」のようにアーティファクトIDの後に「**batchapps**」が付くjarファイルです。
+** Note: ** In a step intended to deploy in the correct jar files please.Deployment target file "$ {artifactId} -** batchapps **- {version}. Jar" artifact as ID after the "** batchapps **" stick jar file.
 
-例えばサンプルプロジェクト「abcapp」上でバッチコンパイルを行った場合、target配下には以下3つのファイルが作成されます。
+Sample projects such as "abcapp" Batch if compiled on, target file is created under the following three.
 
-* abcapp-{version}-sources.jar：デプロイ対象ファイルではありません。
-* abcapp-{version}.jar：デプロイ対象ファイルではありません。
-* **abcapp-batchapps-{version}.jar**：デプロイ対象ファイルです。
+* Abcapp-{version}-sources.jar: file is not being deployed.
+* Abcapp-{version}. Jar: file is not being deployed.
+* ** Abcapp-batchapps-{version}. Jar **: file is being deployed.
 
 
-##6.2. データベースノードへバッチアプリケーションをデプロイ
+-------------------------------------------------------[ 6] [2] Batch application is deployed to a database node
 
-1. バッチアプリケーションのアプリケーションファイルを「$ASAKUSA_HOME/batchapps」配下に配置します。Hadoopクラスターへデプロイしたファイルと同じファイルを同様の手順で配置します。
-```sh
-$ mv abcapp-batchapps-*.jar $ASAKUSA_HOME/batchapps
-$ cd $ASAKUSA_HOME/batchapps
-$ jar -xf batchapp-batchapps-*.jar
-```
+1. Application files batch applications "$ ASAKUSA_HOME / batchapps" put under.Hadoop place in the same way you deploy the same files to the cluster.
+`` `Sh
+$ Mv abcapp-batchapps-*. jar $ ASAKUSA_HOME / batchapps
+$ Cd $ ASAKUSA_HOME / batchapps
+$ Jar-xf batchapp-batchapps-*. jar
+`` `
 
-2. $ASAKUSA_HOME/bulkloader/conf/[targetname]-jdbc.properties をコピーし、アプリケーションで使用するデータソース（target)に合わせたデータソース定義ファイルを作成します。以下はtarget「appdb」に対応するデータソース定義ファイルを作成する例です。
-```
-$ cp $ASAKUSA_HOME/bulkloader/conf/[targetname]-jdbc.properties \
-  $ASAKUSA_HOME/bulkloader/conf/appdb-jdbc.properties 
-```
+2. $ ASAKUSA_HOME / bulkloader / conf / [targetname]-jdbc.properties copy the data source used in the application (target) Create a file according to the data source definition.The following target "appdb" example to create a corresponding data source definition file.
+`` `
+$ Cp $ ASAKUSA_HOME / bulkloader / conf / [targetname]-jdbc.properties \
+  $ ASAKUSA_HOME / bulkloader / conf / appdb-jdbc.properties 
+`` `
 
-3. 2で作成したデータソース定義ファイルを編集し、環境に合わせてデータベースの接続設定を定義します。
-```properties
+3. Edit the file you created in the data source definition, define the database connection settings for your environment.
+`` `Properties
 # JDBC driver's name (required)
 jdbc.driver = com.mysql.jdbc.Driver
 # URL of connected data base (required)
-jdbc.url = jdbc:mysql://dbserver/appdb
+jdbc.url = jdbc: mysql: / / dbserver / appdb
 # User of connected data base (required)
 jdbc.user = appuser
 # Password of connected data base (required)
 jdbc.password = appuser
-※以降の項目は変更不要
-```
+※ The following items need not change
+`` `
 
-4. アプリケーション用データベースを作成します。アプリケーション側で管理しているDDLを実行してください。
+4. Create a database application.Are managed by the application please run the DDL.
 
-5. ThnderGate用のシステム情報テーブルを作成します。
-    * ThnderGateのImport/Export対象テーブルには、Import/Export処理用に付随するシステムテーブル（「`テーブル名_RC`」、「`テーブル名_RL`」が必要となります。
-    * これらのテーブルを作成するためのDDLは、開発環境上でモデルジェネレータを実行した際にbuild.propertiesのキー「asakusa.bulkloader.genddl」で指定したパス（デフォルトはアプリケーションプロジェクトの「target/sql/bulkloader_generated_table.sql」）に生成され、これを使用することも出来ますが
-    * ただし、このDDLには中間データ格納用のモデルを作成するためのDDLも含まれるため、アプリケーション側で必要なテーブルに対するDDLを別途管理し、これを実行することを推奨します。
+5. Create a table ThnderGate system for information.
+    * ThnderGate the Import / Export in the target table, Import / Export tables associated with processing system ("_RC `","` table name table name` _RL `" is required.
+    * The DDL to create these tables, when you run the model generator on the development of key build.properties "asakusa.bulkloader.genddl" The specified path (default is application projects "target / sql / bulkloader_generated_table.sql ") is generated, but you can also use this
+    * However, this is the DDL for creating a model for storing intermediate data are also included for the DDL, the DDL table in the application necessary to manage separately, we recommend that you do this.
 
-6. $ASAKUSA_HOME/sql/insert_import_table_lock.sql を編集し、WHERE句の値"asakusa"を使用するデータベース名に変更します。以下はデータベース名が「appdb」である場合の例です。
-```mysql
+6. $ ASAKUSA_HOME / sql / insert_import_table_lock.sql edit, WHERE clause values 窶銀・asakusa" Change the database name to use.The following is a database named "appdb" if it is an example of.
+`` `Mysql
 DELETE FROM IMPORT_TABLE_LOCK;
-INSERT INTO IMPORT_TABLE_LOCK(TABLE_NAME) 
-  SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA="appdb";
-```
+INSERT INTO IMPORT_TABLE_LOCK (TABLE_NAME) 
+  SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA = "appdb";
+`` `
 
-7. ThnderGate用のテーブル作成スクリプトを実行します。ここで実行するSQLにはデータベースに格納されている全テーブル名を使ってレコードを生成する処理が含まれるため、「5. サンプルアプリケーションのデプロイ」で実施した場合でも、この手順は必ず再度実施してください。
-```sh
-$ cd $ASAKUSA_HOME/bulkloader/sql
-$ mysql -u asakusa -pasakusa -D asakusa < create_table.sql
-$ mysql -u appuser -pappuser -D appdb < insert_import_table_lock.sql
-```
+7. ThnderGate Run the script for table creation.Be performed here because it contains the SQL record by using the process of creating all the table names are stored in the database, "5. Deploying the sample application "even if carried out in this step, please be sure to conduct again.
+`` `Sh
+$ Cd $ ASAKUSA_HOME / bulkloader / sql
+$ Mysql-u asakusa-pasakusa-D asakusa <create_table.sql
+$ Mysql-u appuser-pappuser-D appdb <insert_import_table_lock.sql
+`` `
 
-8. **※「5.サンプルアプリケーションのデプロイと動作確認」を実施していない、かつデータベースノードとHadoopクライアントノードが異なるホストである場合のみ：**「5.サンプルアプリケーションのデプロイと動作確認」の手順5～手順8を実施し、experimental.sh用SSHブリッジスクリプトを用意します。
+8. ** ※ "5.Deploying the sample application and tested "does not implement a database node and on different hosts, and only if the client node Hadoop: **" 5.Sample application is deployed and tested, "five steps carried out step 8 ~, experimental.sh have a script for the SSH bridge.
 
-##6.3. バッチアプリケーションの実行
-デプロイしたバッチアプリケーションを実行し、正常に動作することを確認します。
+# # 6.3. Running a batch application
+Run the batch application deployment to verify that it works properly.
 
-1. MySQLにアプリケーション入力用データを投入します。
+1. Turn on the input data for MySQL applications.
 
-2. バッチアプリケーション用のexperimental.shを実行します。
-```
-$ sh $ASAKUSA_HOME/batchapps/(バッチID)/bin/experimental.sh
-```
+2. Experimental.sh for batch applications run.
+`` `
+$ Sh $ ASAKUSA_HOME / batchapps / (Batch ID) / bin / experimental.sh
+`` `
 
-3. MySQLの出力結果テーブルを確認します。
+3. Check the output of the MySQL tables.
