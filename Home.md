@@ -14,6 +14,9 @@ Welcome to the asakusafw wiki!
 * [Running On Ubuntu](https://github.com/tatsuya6502/asakusafw-hack-a-thon/wiki/Ubuntu)
 * [Running On MacOSX](https://docs.google.com/present/view?id=dddwrz4d_33d9g3qw92)
 
+###Running on Amazon Web Services
+* [Asakusa-SDK AMI](https://github.com/asakusafw/asakusafw/wiki/Asakusa-SDK-AMI-ja)
+
 ###SlideShare
 * [Asakusa Enterprise Batch Processing Framework for Hadoop](http://www.slideshare.net/okachimachi/asakusa-enterprise-batch-processing-framework-for-hadoop)
 * [Inside of Asakusa DSL](http://www.slideshare.net/ashigeru/inside-of-asakusa-dsl)
