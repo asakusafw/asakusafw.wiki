@@ -1,9 +1,9 @@
 # Asakusa-SDK AMI (ja)
 Asakusa Frameworkの開発環境用にAmazon EC2用のAMI(Asakusa-SDK AMI)を提供しています。**現在Asakusa-SDK AMIはβ版です。**
 
-Asakusa-SDK-Version|Region|AMI ID|Root Device|OS|Asakusa-Version
--|-|-|-|-|-
-0.0.6 **(Beta-Version)**|Asia Pacific(Tokyo)|ami-d0a903d1|ebs|CentOS 5.5|0.1.0
+Asakusa-SDK-Version|Region|AMI ID|Root Device|OS|Asakusa-Version|BookMark
+-|-|-|-|-|-|-
+0.0.6 **(Beta-Version)**|Asia Pacific(Tokyo)|ami-d0a903d1|ebs|CentOS 5.5|0.1.0|[Launch](https://console.aws.amazon.com/ec2/home?region=ap-northeast-1#launchAmi=ami-d0a903d1)
 
 ## EC2インスタンスの立ち上げ
 上記のAMI IDを指定してEC2インスタンスを起動します。
