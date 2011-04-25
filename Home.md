@@ -20,6 +20,7 @@ Welcome to the asakusafw wiki!
 ###SlideShare
 * [Asakusa Enterprise Batch Processing Framework for Hadoop](http://www.slideshare.net/okachimachi/asakusa-enterprise-batch-processing-framework-for-hadoop)
 * [Inside of Asakusa DSL](http://www.slideshare.net/ashigeru/inside-of-asakusa-dsl)
+  * [Inside of Asakusa DSL (PDF)](https://asakusafw.s3.amazonaws.com/documents/Inside+of+Asakusa+DSL.pdf)
 * [Asakusa Framework Tutorial](http://www.slideshare.net/marblejenka/asakusa-tutorial)
 * [Next Step of Asakusa](http://www.slideshare.net/okachimachi/asakusa)
 
