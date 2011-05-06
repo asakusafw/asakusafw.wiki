@@ -34,7 +34,7 @@ $ chmod 600 ~/.ssh/authorized_keys
 
 CDH3のインストールについてはClouderaの次のサイト等を参考にしてください。
 
-* <https://wiki.cloudera.com/display/DOC/CDH3+Installation>
+* <https://ccp.cloudera.com/display/CDHDOC/CDH3+Installation>
 
 AsakusaユーザからスタンドアロンモードでHadoopのサンプルジョブが正常に実行出来ることを確認してください。  
 以降の作業ではスタンドアロンモードを使用するため、分散モードになっている場合はスタンドアロンモードに切り替えて下さい。
