@@ -34,7 +34,7 @@ Install Java and Hadoop.
 
 Check Cloudera site for installing Cloudera distribution of Hadoop 3 (CDH3).
 
-* <https://wiki.cloudera.com/display/DOC/CDH3+Installation>
+* <https://ccp.cloudera.com/display/CDHDOC/CDH3+Installation>
 
 Check you can execute hadoop sample jobs correctly under stand-alone mode by asakusa user. 
 We'll use hadoop stand-alone mode from here. If you are executing hadoop in pseudo-distributed mode, please change it to stand-alone mode before continuing.
