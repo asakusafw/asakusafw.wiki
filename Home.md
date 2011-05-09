@@ -13,9 +13,6 @@ Welcome to the asakusafw wiki!
 ###JavaDoc
 * [JavaDoc (latest version)](http://ec2-175-41-241-89.ap-northeast-1.compute.amazonaws.com/jenkins/view/_CENTRAL_/job/asakusafw-asakusafw-master-build-report/javadoc)
 
-###Continuous Integration
-* [Jenkins](http://ec2-175-41-241-89.ap-northeast-1.compute.amazonaws.com/jenkins)
-
 ###Tips
 * [Running On Ubuntu](https://github.com/tatsuya6502/asakusafw-hack-a-thon/wiki/Ubuntu)
 * [Running On MacOSX](https://docs.google.com/present/view?id=dddwrz4d_33d9g3qw92)
@@ -36,3 +33,7 @@ Welcome to the asakusafw wiki!
 ##Resources(En)
 * [[Getting Started en]]
 * [[Target Platform en]]
+
+##Others
+###Continuous Integration
+* [Jenkins](http://ec2-175-41-241-89.ap-northeast-1.compute.amazonaws.com/jenkins)
