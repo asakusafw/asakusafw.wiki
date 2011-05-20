@@ -2,6 +2,9 @@
 Documentation List
 ==================
 
+一覧
+====
+
 (未整備は **強調**)
 
 * Root
@@ -31,7 +34,11 @@ Documentation List
   * **ユーザーガイド** (k)
 
     * Application Development Guide @ wiki から抜粋
-    * 流れを他のドキュメントへのリファレンスで紹介する？？
+    * アプリケーションの:
+
+      * 開発環境構築の流れ (抜粋)
+      * 開発/テストの流れ (DMDL, DSL, Testingへ)
+      * デプロイメントの概要 (管理者ガイドへ)
 
   * **管理者ガイド** (k)
 
@@ -121,3 +128,64 @@ Documentation List
 
   * Sphinxのインストール
   * 形式
+
+Priority Queue (0.2.0)
+======================
+
+=  ====  ====
+L    k     a
+-  ----  ----
+C   2.5   1.0
+H   1.5   2.5
+N   0.5   1.0
+-  ----  ----
+T   4.5   4.5
+=  ====  ====
+
+-> 5/E
+
+Critical
+--------
+
+1. Application / スタートガイド (k)
+2. DSL / スタートガイド (a)
+3. Testing / スタートガイド (k)
+4. Application / Maven Archetype (k)
+
+High
+----
+
+1. DSL / ユーザーガイド (a)
+2. Testing / ユーザーガイド (k)
+3. Application / ユーザーガイド (k)
+
+Normal
+------
+
+1. DSL / 演算子の一覧 (a) -> 2回に分けて、実装面を排除して意味の抜粋のみ
+2. ThunderGate / スタートガイド (sk)
+
+Back order
+==========
+
+* Root / フレームワークの目指すもの (?)
+* Root / コアコンポーネント群 (?)
+* Root / アプリケーションの設計 (o)
+* Root / 対象プラットフォーム (k)
+
+* DSL / 演算子の一覧 (a) -> 実装面を詳しく記述
+* DSL / 開発者ガイド (a)
+* DSL / ThunderGateとの連携 (a)
+
+* Appliction / 管理者ガイド (k)
+
+* Testing / 開発者ガイド (ka)
+* Testing / ThunderGateとの連携 (k)
+
+* DMDL / 開発者ガイド (a)
+* DMDL / 言語仕様 (a)
+
+* Tutorial / ハンズオン / x
+
+* ThunderGate / ユーザーガイド (sk)
+* ThunderGate / 管理者ガイド (sk)
