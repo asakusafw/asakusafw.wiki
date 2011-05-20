@@ -68,27 +68,54 @@ Documentation List
 * ThunderGate
 
   * **スタートガイド** (sk)
+
+    * 位置づけを検討
+
   * **ユーザーガイド** (sk)
+
+    * 内部資料から移植
+
   * **管理者ガイド** (sk)
+
+    * 内部資料やDeployment Guideから抜粋
 
 * Testing
 
   * **スタートガイド** (k)
+
+    * Application Development Guideから
+
   * **ユーザーガイド** (k)
+
+    * Application Development Guideから抜粋し、機能を網羅
+
   * **開発者ガイド** (ka)
+
+    * 書きおろす
+
   * **ThunderGateとの連携** (k)
+
+    * BulkLoad(Importer|Exporter)Descriptionを使ったときにどう動くか
 
 * DMDL
 
   * スタートガイド
   * ユーザーガイド
   * **開発者ガイド** (a)
+
+    * DMDLコンパイラの拡張ポイントを書きおろし
+
   * ThunderGateとの連携
   * **言語仕様** (a)
+
+    * 言語仕様を書きおろし
 
 * Tutorial
 
   * **ハンズオン** (fk)
+
+    * 過去に利用したハンズオンがあれば随時追加
+    * できれば ``asakusafw-examples`` の解説も欲しい
 
 * Document
 
