@@ -147,23 +147,23 @@ T   4.5   4.5
 Critical
 --------
 
-1. Application / スタートガイド (k)
-2. DSL / スタートガイド (a)
-3. Testing / スタートガイド (k)
-4. Application / Maven Archetype (k)
+#. Application / スタートガイド (k)
+#. DSL / スタートガイド (a)
+#. Testing / スタートガイド (k)
+#. Application / Maven Archetype (k)
 
 High
 ----
 
-1. DSL / ユーザーガイド (a)
-2. Testing / ユーザーガイド (k)
-3. Application / ユーザーガイド (k)
+#. DSL / ユーザーガイド (a)
+#. Testing / ユーザーガイド (k)
+#. Application / ユーザーガイド (k)
 
 Normal
 ------
 
-1. DSL / 演算子の一覧 (a) -> 2回に分けて、実装面を排除して意味の抜粋のみ
-2. ThunderGate / スタートガイド (sk)
+#. DSL / 演算子の一覧 (a) -> 2回に分けて、実装面を排除して意味の抜粋のみ
+#. ThunderGate / スタートガイド (sk)
 
 Back order
 ==========
