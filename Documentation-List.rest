@@ -2,23 +2,68 @@
 Documentation List
 ==================
 
-(未整備は**強調**)
+(未整備は **強調**)
 
 * Root
 
   * **フレームワークの目指すもの** (?)
+
+    * ホワイトペーパーの前半の内容
+
   * **コアコンポーネント群** (?)
+
+    * ホワイトペーパーの中盤の内容
+
   * **アプリケーションの設計** (o)
+
+    * ホワイトペーパーの後半の内容
+
   * **対象プラットフォーム** (k)
+
+    * Wikiから移植
+
+* Application (ビルドとか)
+
+  * **スタートガイド** (k)
+
+    * Getting Started @ wiki から移植
+
+  * **ユーザーガイド** (k)
+
+    * Application Development Guide @ wiki から抜粋
+    * 流れを他のドキュメントへのリファレンスで紹介する？？
+
+  * **管理者ガイド** (k)
+
+    * Deployment Guide @ wiki から抜粋
+
+  * **Maven Archetype** (k)
+
+    * Archetypeからプロジェクトを作る方法
+    * 上記プロジェクトで開発を行う際のコマンド群
 
 * DSL (コンパイラつき)
 
-  * **スタートガイド** (a)
+  * **スタートガイド** (af)
+
+    * チュートリアルを書きおろす？？
+
   * **ユーザーガイド** (a)
+
+    * Application Development Guide @ wiki から抜粋
+
   * **演算子の一覧** (a)
+
+    * メタ設計系の仕様書から抜粋
+
   * **開発者ガイド** (a)
+
+    * コンパイラ拡張ポイントの解説を書きおろす
+
   * 多相データフロー
   * **ThunderGateとの連携** (a)
+
+    * Application Development Guide @ wiki から抜粋
 
 * ThunderGate
 
@@ -32,13 +77,6 @@ Documentation List
   * **ユーザーガイド** (k)
   * **開発者ガイド** (ka)
   * **ThunderGateとの連携** (k)
-
-* Application
-
-  * **スタートガイド** (k)
-  * **ユーザーガイド** (k)
-  * **管理者ガイド** (k)
-  * **Maven Archetype** (k)
 
 * DMDL
 
