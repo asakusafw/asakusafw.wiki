@@ -18,10 +18,10 @@ And platforms on which development environment depends are in the below table.
 
 <table>
 <thead>
-<tr><th>Kind</th><th>Name</th><th>Version</th></tr>
+<tr><th>Kind</th><th>Product/Version</th></tr>
 </thead>
 <tbody>
-<tr><td>Java</td><td>IDE</td><td>Eclipse 3.6.1/3.6.2（IDE for Java Developers)</td></tr>
-<tr><td>Java</td><td>BuildSystem</td><td>Apache Maven 3.0.3</td></tr>
+<tr><td>IDE</td><td>Eclipse 3.6.1/3.6.2（IDE for Java Developers)</td></tr>
+<tr><td>Build Tools</td><td>Apache Maven 3.0.3</td></tr>
 </tbody>
 </table>
