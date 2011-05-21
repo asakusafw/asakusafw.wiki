@@ -14,15 +14,15 @@ Asakusa Frameworkの対応プラットフォームは以下の通りです。
 </tbody>
 </table>
 
-また、開発環境固有の対応プラットフォームは以下の通りです。
+また、開発環境で使用する開発ツールの対応状況は以下の通りです。
 
 <table>
 <thead>
-<tr><th>種類</th><th>名称</th><th>バージョン</th></tr>
+<tr><th>種類</th><th>プロダクト/バージョン</th></tr>
 </thead>
 <tbody>
-<tr><td>Java</td><td>IDE</td><td>Eclipse 3.6.1/3.6.2（IDE for Java Developers)</td></tr>
-<tr><td>Java</td><td>BuildSystem</td><td>Apache Maven 3.0.3</td></tr>
+<tr><td>IDE</td><td>Eclipse 3.6.1/3.6.2（IDE for Java Developers)</td></tr>
+<tr><td>ビルドツール</td><td>Apache Maven 3.0.3</td></tr>
 </tbody>
 </table>
 
