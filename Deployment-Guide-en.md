@@ -32,7 +32,7 @@ Configure the environment for the database node, according to below policy. and 
 * Install MySQL server and confirm it works.
 * Configure to enable ASAKUSA_USER on database node to execute with ssh to ASAKUSA_USER on Hadoop client node without pass phrase.
 
-#<a Name="chapter_3"></ a>3. Preparing for the files for deployment
+#<a Name="chapter_3"></a>3. Preparing for the files for deployment
 Prepare for the following files to deploy Asakusa framework and batch applications.
 
 ##3.1. Required files to deploy Asakusa framework
