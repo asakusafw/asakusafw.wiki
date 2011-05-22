@@ -33,6 +33,7 @@ Welcome to the asakusafw wiki!
 ##Resources(En)
 * [[Getting Started en]]
 * [[Target Platform en]]
+* [[Deployment Guide en]]
 
 ##Others
 ###Continuous Integration
