@@ -51,7 +51,7 @@ Documentation List
 
 * DSL (コンパイラつき)
 
-  * **スタートガイド** (af)
+  * スタートガイド (af)
 
     * チュートリアルを書きおろす？？
 
@@ -148,7 +148,7 @@ Critical
 --------
 
 #. Application / スタートガイド (k)
-#. DSL / スタートガイド (a)
+#. DSL / スタートガイド (a) / End
 #. Testing / スタートガイド (k)
 #. Application / Maven Archetype (k)
 
