@@ -46,6 +46,9 @@ MySQLのインストールとJDBCドライバの取得についてはMySQLの次
 
 * <http://dev.mysql.com/doc/refman/5.1/ja/linux-rpm.html>
 
+**注意：MySQLのバージョンは必ずMySQL 5.1以上を使用してください**。MySQL 5.0を使用した場合、正常に動作しません([[FAQ-ja]])。
+CentOS 5系でOSインストール時にMySQLを含めるよう指定した場合や、yum install mysql-server と実行した場合にはMySQL 5.0がインストールされるので、環境に含まれるMySQLのバージョンを確認してください。
+
 MySQLのインストールが完了したら、Asakusa Frameworkの開発に使用するMySQLユーザとデータベースを作成します。  
 後述するMavenアーキタイプから生成するアプリケーション開発用プロジェクトでは、デフォルトのデータベース名とユーザ名、パスワードはそれぞれ「asakusa」を使用します。
 ```sh
