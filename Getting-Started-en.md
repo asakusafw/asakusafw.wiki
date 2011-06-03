@@ -46,7 +46,7 @@ Please refer how to install MySQL and how to download MySQL JDBC driver at MySQL
 
 * <http://dev.mysql.com/doc/refman/5.1/ja/linux-rpm.html>
 
-**NOTE: Aasakusa Framework does not support MySQL version 5.0**. Use MySQL version 5.1 or higher.
+**NOTE: Asakusa Framework does not support MySQL version 5.0**. Use MySQL version 5.1 or higher.
 
 After installing MySQL, create a MySQL user and a database for using with Asakusa framework.
 An application development project, which will be created Maven archetype which is described in details following text, uses "asakusa" for default database name, user name and password.
