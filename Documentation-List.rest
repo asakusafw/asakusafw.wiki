@@ -52,25 +52,17 @@ Documentation List
 * DSL (コンパイラつき)
 
   * スタートガイド
-
-    * チュートリアルを書きおろす？？
-
   * **ユーザーガイド** (a)
 
     * Application Development Guide @ wiki から抜粋
 
-  * **演算子の一覧** (a)
-
-    * メタ設計系の仕様書から抜粋
-
+  * 演算子の一覧 (a)
   * **開発者ガイド** (a)
 
     * コンパイラ拡張ポイントの解説を書きおろす
 
   * 多相データフロー
-  * **ThunderGateとの連携** (a)
-
-    * Application Development Guide @ wiki から抜粋
+  * ThunderGateとの連携
 
 * ThunderGate
 
@@ -162,7 +154,7 @@ High
 Normal
 ------
 
-#. DSL / 演算子の一覧 (a) -> 2回に分けて、実装面を排除して意味の抜粋のみ
+#. DSL / 演算子の一覧 (a) / End
 #. ThunderGate / スタートガイド (sk)
 
 Back order
