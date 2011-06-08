@@ -39,3 +39,4 @@ Welcome to the asakusafw wiki!
 ##Others
 ###Continuous Integration
 * [Jenkins](http://ec2-175-41-241-89.ap-northeast-1.compute.amazonaws.com/jenkins)
+* [Documents (Nightly Build)](http://ec2-175-41-241-89.ap-northeast-1.compute.amazonaws.com/jenkins/job/asakusafw-asakusafw-master-build-report/lastSuccessfulBuild/artifact/docs/build/html/index.html)
