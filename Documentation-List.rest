@@ -133,23 +133,24 @@ T   4.5   4.5
 Critical
 --------
 
-#. Application / スタートガイド (k) / End
-#. DSL / スタートガイド (a) / End
-#. Testing / スタートガイド (k)
-#. Application / Maven Archetype (k)
+#. Application / スタートガイド (k)
+#. DSL / スタートガイド (a)
+#. **Testing / スタートガイド (k)**
+#. **Application / Maven Archetype (k)**
 
 High
 ----
 
-#. DSL / ユーザーガイド (a) / End
-#. Testing / ユーザーガイド (k)
-#. Application / ユーザーガイド (k)
+#. DSL / ユーザーガイド (a)
+#. **Testing / ユーザーガイド (k)**
+#. **Application / ユーザーガイド (k)**
 
 Normal
 ------
 
-#. DSL / 演算子の一覧 (a) / End
-#. ThunderGate / スタートガイド (sk)
+#. DSL / 演算子の一覧 (a)
+#. DSL / ThunderGateとの連携 (a)
+#. **ThunderGate / スタートガイド (sk)**
 
 Back order
 ==========
@@ -159,9 +160,7 @@ Back order
 * Root / アプリケーションの設計 (o)
 * Root / 対象プラットフォーム (k)
 
-* DSL / 演算子の一覧 (a) -> 実装面を詳しく記述
 * DSL / 開発者ガイド (a)
-* DSL / ThunderGateとの連携 (a)
 
 * Appliction / 管理者ガイド (k)
 
