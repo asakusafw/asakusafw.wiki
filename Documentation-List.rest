@@ -27,10 +27,7 @@ Documentation List
 
 * Application (ビルドとか)
 
-  * **スタートガイド** (k)
-
-    * Getting Started @ wiki から移植
-
+  * スタートガイド
   * **ユーザーガイド** (k)
 
     * Application Development Guide @ wiki から抜粋
@@ -52,10 +49,7 @@ Documentation List
 * DSL (コンパイラつき)
 
   * スタートガイド
-  * **ユーザーガイド** (a)
-
-    * Application Development Guide @ wiki から抜粋
-
+  * ユーザーガイド
   * 演算子の一覧 (a)
   * **開発者ガイド** (a)
 
@@ -139,7 +133,7 @@ T   4.5   4.5
 Critical
 --------
 
-#. Application / スタートガイド (k)
+#. Application / スタートガイド (k) / End
 #. DSL / スタートガイド (a) / End
 #. Testing / スタートガイド (k)
 #. Application / Maven Archetype (k)
@@ -147,7 +141,7 @@ Critical
 High
 ----
 
-#. DSL / ユーザーガイド (a)
+#. DSL / ユーザーガイド (a) / End
 #. Testing / ユーザーガイド (k)
 #. Application / ユーザーガイド (k)
 
