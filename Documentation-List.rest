@@ -150,6 +150,7 @@ Normal
 
 #. DSL / 演算子の一覧 (a)
 #. DSL / ThunderGateとの連携 (a)
+#. **Testing / ThunderGateとの連携 (ak)**
 #. **ThunderGate / スタートガイド (sk)**
 
 Back order
@@ -165,7 +166,6 @@ Back order
 * Appliction / 管理者ガイド (k)
 
 * Testing / 開発者ガイド (ka)
-* Testing / ThunderGateとの連携 (k)
 
 * DMDL / 開発者ガイド (a)
 * DMDL / 言語仕様 (a)
