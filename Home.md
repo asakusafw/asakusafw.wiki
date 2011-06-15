@@ -9,6 +9,8 @@ Welcome to the asakusafw wiki!
 * [[Application Development Guide ja]]
 * [[Deployment Guide ja]]
 * [[Target Platform ja]]
+* [ThunderGate User Guide (PDF)](https://asakusafw.s3.amazonaws.com/documents/AsakusaThundergate_UserGuide.pdf)
+* [Cleaner User Guide (PDF)](https://asakusafw.s3.amazonaws.com/documents/AsakusaCleaner_UserGuide.pdf)
 
 ###JavaDoc
 * [JavaDoc (latest version)](http://ec2-175-41-241-89.ap-northeast-1.compute.amazonaws.com/jenkins/view/_CENTRAL_/job/asakusafw-asakusafw-master-build-report/javadoc)
