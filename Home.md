@@ -41,5 +41,7 @@ Welcome to the asakusafw wiki!
 ##Others
 ###Continuous Integration
 * [Jenkins](http://ec2-175-41-241-89.ap-northeast-1.compute.amazonaws.com/jenkins)
-* [Documents (Stream Build)](http://ec2-175-41-241-89.ap-northeast-1.compute.amazonaws.com/jenkins/job/asakusafw-asakusafw-master-build-report/lastSuccessfulBuild/artifact/docs/build/html/index.html)
-* [API Reference (Stream Build)](http://ec2-175-41-241-89.ap-northeast-1.compute.amazonaws.com/jenkins/job/asakusafw-asakusafw-master-build-report/javadoc)
+
+#### 0.2 Stream Build
+* [Documents](http://ec2-175-41-241-89.ap-northeast-1.compute.amazonaws.com/jenkins/job/asakusafw-asakusafw-0.2-build-report/lastSuccessfulBuild/artifact/docs/ja/build/html/index.html)
+* [API Reference](http://ec2-175-41-241-89.ap-northeast-1.compute.amazonaws.com/jenkins/job/asakusafw-asakusafw-0.2-build-report/javadoc/)
