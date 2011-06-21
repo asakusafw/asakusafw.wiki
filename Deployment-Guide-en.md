@@ -235,6 +235,7 @@ In addition, when you do these steps, we recommend you to create a new project o
 $ mv batchapp-batchapps-*.jar $ASAKUSA_HOME/batchapps
 $ cd $ASAKUSA_HOME/batchapps
 $ jar -xf batchapp-batchapps-*.jar
+$ find . -name "*.sh" | xargs chmod u+x
 ```
 
 **NOTE:** Do not deploy wrong jar files.Deployment targets are named as "${artifactId}-**batchapps**-{version}.jar". They are jar files which have "**batchapps**" in their name after artifact ID.
@@ -252,6 +253,7 @@ For example, If you compiled for sample project "batchapp", You will have three 
 $ mv batchapp-batchapps-*.jar $ASAKUSA_HOME/batchapps
 $ cd $ASAKUSA_HOME/batchapps
 $ jar -xf batchapp-batchapps-*.jar
+$ find . -name "*.sh" | xargs chmod u+x
 ```
 
 2. copy $ASAKUSA_HOME/bulkloader/conf/[targetname]-jdbc.properties as asakusa-jdbc.properties in the same directory.
@@ -350,7 +352,7 @@ Execute the sample application you deployed, check it works.
 
 1. Execute experimental.sh for sample application
 ```sh
-$ sh $ASAKUSA_HOME/batchapps/ex/bin/experimental.sh
+$ $ASAKUSA_HOME/batchapps/ex/bin/experimental.sh
 ```
 
 2. If experimental.sh ends successfully and values at columns "VALUE" and "UPDT_DATETIME" of the records contained in MySQL table "asakusa.EX1" were updated, the test is succeeded.
@@ -365,6 +367,7 @@ Deploy batch applications built in development environment and test it.Basically
 $ mv abcapp-batchapps-*.jar $ASAKUSA_HOME/batchapps
 $ cd $ASAKUSA_HOME/batchapps
 $ jar -xf abcapp-batchapps-*.jar
+$ find . -name "*.sh" | xargs chmod u+x
 ```
 
 2. Copy the application common library.If you use common libraries with batch applications that is not given by apache Hadoop, eg. Apache Commons Lang, copy the jar files into $ASAKUSA_HOME/ext/lib directory. Here is an example to copy the Apache Commons Lang.
@@ -388,6 +391,7 @@ For example, if you compiled sample project "abcapp", there are 3 files created 
 $ mv abcapp-batchapps-*.jar $ASAKUSA_HOME/batchapps
 $ cd $ASAKUSA_HOME/batchapps
 $ jar -xf batchapp-batchapps-*.jar
+$ find . -name "*.sh" | xargs chmod u+x
 ```
 
 2. Copy $ASAKUSA_HOME/bulkloader/conf/[targetname]-jdbc.properties and create a data source configuration file according to the data source (target).Following is an example of creating a data source configuration file according to the target, "appdb".
@@ -439,7 +443,7 @@ Execute the batch application you deployed and check it works.
 
 2. Execute batch application's experimental.sh
 ```
-$ sh $ASAKUSA_HOME/batchapps/(batch ID)/bin/experimental.sh
+$ $ASAKUSA_HOME/batchapps/(batch ID)/bin/experimental.sh
 ```
 
 3. Check the output tables in MySQL.
