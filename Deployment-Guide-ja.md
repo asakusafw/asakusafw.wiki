@@ -235,6 +235,7 @@ Asakusa Frameworkが提供するアプリケーション開発用アーキタイ
 $ mv batchapp-batchapps-*.jar $ASAKUSA_HOME/batchapps
 $ cd $ASAKUSA_HOME/batchapps
 $ jar -xf batchapp-batchapps-*.jar
+$ find . -name "*.sh" | xargs chmod u+x
 ```
 
 **注意：**デプロイ対象とするjarファイルを間違えないようにしてください。デプロイ対象ファイルは「${artifactId}-**batchapps**-{version}.jar」のようにアーティファクトIDの後に「**batchapps**」が付くjarファイルです。
@@ -252,6 +253,7 @@ $ jar -xf batchapp-batchapps-*.jar
 $ mv batchapp-batchapps-*.jar $ASAKUSA_HOME/batchapps
 $ cd $ASAKUSA_HOME/batchapps
 $ jar -xf batchapp-batchapps-*.jar
+$ find . -name "*.sh" | xargs chmod u+x
 ```
 
 2. $ASAKUSA_HOME/bulkloader/conf/[targetname]-jdbc.properties をコピーし、同ディレクトリにasakusa-jdbc.properties を作成します。
@@ -350,7 +352,7 @@ REMOTE_HADOOP_JOB_RUN_SH=$ASAKUSA_HOME/experimental/bin/clean_hadoop_work.sh
 
 1. サンプルアプリケーション用のexperimental.shを実行
 ```
-$ sh $ASAKUSA_HOME/batchapps/ex/bin/experimental.sh
+$ $ASAKUSA_HOME/batchapps/ex/bin/experimental.sh
 ```
 
 2. experimental.shが正常終了し、MySQLのテーブル「asakusa.EX1」に含まれる数件のレコードについてVALUEの値とUPDT_DATETIMEが更新されていれば成功です。
@@ -365,6 +367,7 @@ $ sh $ASAKUSA_HOME/batchapps/ex/bin/experimental.sh
 $ mv abcapp-batchapps-*.jar $ASAKUSA_HOME/batchapps
 $ cd $ASAKUSA_HOME/batchapps
 $ jar -xf abcapp-batchapps-*.jar
+$ find . -name "*.sh" | xargs chmod u+x
 ```
 
 2. アプリケーション共通ライブラリを配置します。バッチアプリケーションで使用する共通ライブラリ（Hadoopによって提供されているライブラリ以外のもの、例えばApache Commons Lang等）を使用している場合、jarファイルを $ASAKUSA_HOME/ext/lib ディレクトリに配置します。以下はApache Commons Langを配置する例です。
@@ -388,6 +391,7 @@ $ cp commons-lang-2.6.jar $ASAKUSA_HOME/ext/lib
 $ mv abcapp-batchapps-*.jar $ASAKUSA_HOME/batchapps
 $ cd $ASAKUSA_HOME/batchapps
 $ jar -xf batchapp-batchapps-*.jar
+$ find . -name "*.sh" | xargs chmod u+x
 ```
 
 2. $ASAKUSA_HOME/bulkloader/conf/[targetname]-jdbc.properties をコピーし、アプリケーションで使用するデータソース（target)に合わせたデータソース定義ファイルを作成します。以下はtarget「appdb」に対応するデータソース定義ファイルを作成する例です。
@@ -439,7 +443,7 @@ $ mysql -u appuser -pappuser -D appdb < insert_import_table_lock.sql
 
 2. バッチアプリケーション用のexperimental.shを実行します。
 ```
-$ sh $ASAKUSA_HOME/batchapps/(バッチID)/bin/experimental.sh
+$ $ASAKUSA_HOME/batchapps/(バッチID)/bin/experimental.sh
 ```
 
 3. MySQLの出力結果テーブルを確認します。
