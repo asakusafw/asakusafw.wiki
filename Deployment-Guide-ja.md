@@ -155,7 +155,7 @@ hdfs-protocol-host=hdfs://(MASTERNODE_HOSTNAME):8020
 
 8. 7で指定したログディレクトリを作成します。ログディレクトリはASAKUSA_USERが書き込み可能である必要があります。
 ```sh
-$ mkdir $ASAKUSA_HOME/logs
+$ mkdir $ASAKUSA_HOME/log
 ```
 
 ##4.2. データベースノードへAsakusa Frameworkをデプロイ
@@ -212,7 +212,7 @@ export.collector-shell-name=asakusa/bulkloader/bin/collector.sh
 
 8. 7で指定したログディレクトリを作成する。ログディレクトリはASAKUSA_USERが書き込み可能である必要があります。
 ```sh
-$ mkdir $ASAKUSA_HOME/logs
+$ mkdir $ASAKUSA_HOME/log
 ```
 
 9. 6の「import.tsv-create-dir」,「export.tsv-create-dir」で指定したディレクトリを作成します。これらのディレクトリのパーミッションはASAKUSA_USERとMySQL実行ユーザの両ユーザが読み込み、書き込み可能な権限を設定します。この作業は必要に応じてrootで（もしくはsudoを使って）実施してください。
