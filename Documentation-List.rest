@@ -41,10 +41,7 @@ Documentation List
 
     * Deployment Guide @ wiki から抜粋
 
-  * **Maven Archetype** (k)
-
-    * Archetypeからプロジェクトを作る方法
-    * 上記プロジェクトで開発を行う際のコマンド群
+  * Maven Archetype
 
 * DSL (コンパイラつき)
 
@@ -83,9 +80,7 @@ Documentation List
 
     * 書きおろす
 
-  * **ThunderGateとの連携** (k)
-
-    * BulkLoad(Importer|Exporter)Descriptionを使ったときにどう動くか
+  * ThunderGateとの連携
 
 * DMDL
 
@@ -121,7 +116,7 @@ Critical
 #. Application / スタートガイド
 #. DSL / スタートガイド
 #. Testing / スタートガイド
-#. **Application / Maven Archetype (k)**
+#. Application / Maven Archetype
 
 High
 ----
@@ -133,9 +128,9 @@ High
 Normal
 ------
 
-#. DSL / 演算子の一覧 (a)
-#. DSL / ThunderGateとの連携 (a)
-#. **Testing / ThunderGateとの連携 (ak)**
+#. DSL / 演算子の一覧
+#. DSL / ThunderGateとの連携
+#. Testing / ThunderGateとの連携
 #. **ThunderGate / スタートガイド (sk)**
 
 Back order
