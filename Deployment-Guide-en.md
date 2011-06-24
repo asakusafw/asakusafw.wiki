@@ -155,7 +155,7 @@ hdfs-protocol-host=hdfs://(MASTERNODE_HOSTNAME):8020
 
 8. Create a log directory specified in 7. The log directory must be writeable by ASAKUSA_USER.
 ```sh
-$ mkdir $ASAKUSA_HOME/logs
+$ mkdir $ASAKUSA_HOME/log
 ```
 
 ##4.2. Deploy Asakusa framework to the database node
@@ -212,7 +212,7 @@ export.collector-shell-name=asakusa/bulkloader/bin/collector.sh
 
 8. Create a log directory specified in step 7.That directory must be writable for ASAKUSA_USER.
 ```sh
-$ mkdir $ASAKUSA_HOME/logs
+$ mkdir $ASAKUSA_HOME/log
 ```
 
 9. Create the directories specified in "import.tsv-create-dir" and "export-create-dir" at step 6. Permissions for these directories must be readable and writable for both ASAKUSA_USER and MySQL user.This work is needed in the root (or using sudo).
