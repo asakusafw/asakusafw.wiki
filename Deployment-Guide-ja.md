@@ -232,10 +232,12 @@ Asakusa Frameworkが提供するアプリケーション開発用アーキタイ
 
 1. サンプルアプリケーションのアプリケーションファイルを「$ASAKUSA_HOME/batchapps」配下に配置します。以下はサンプルプロジェクト「batchapp」上でバッチコンパイルしたjarファイルを$HOME/workに配置した状態でアプリケーションをデプロイする例です。
 ```sh
-$ mv batchapp-batchapps-*.jar $ASAKUSA_HOME/batchapps
+$ cp batchapp-batchapps-*.jar $ASAKUSA_HOME/batchapps
 $ cd $ASAKUSA_HOME/batchapps
 $ jar -xf batchapp-batchapps-*.jar
 $ find . -name "*.sh" | xargs chmod u+x
+$ rm -f batchapp-batchapps-*.jar
+$ rm -fr META-INF
 ```
 
 **注意：**デプロイ対象とするjarファイルを間違えないようにしてください。デプロイ対象ファイルは「${artifactId}-**batchapps**-{version}.jar」のようにアーティファクトIDの後に「**batchapps**」が付くjarファイルです。
@@ -250,10 +252,12 @@ $ find . -name "*.sh" | xargs chmod u+x
 
 1. サンプルアプリケーションのアプリケーションファイルを「$ASAKUSA_HOME/batchapps」配下に配置します。Hadoopクラスターへデプロイしたファイルと同じファイルを同様の手順で配置します。
 ```sh
-$ mv batchapp-batchapps-*.jar $ASAKUSA_HOME/batchapps
+$ cp batchapp-batchapps-*.jar $ASAKUSA_HOME/batchapps
 $ cd $ASAKUSA_HOME/batchapps
 $ jar -xf batchapp-batchapps-*.jar
 $ find . -name "*.sh" | xargs chmod u+x
+$ rm -f batchapp-batchapps-*.jar
+$ rm -fr META-INF
 ```
 
 2. $ASAKUSA_HOME/bulkloader/conf/[targetname]-jdbc.properties をコピーし、同ディレクトリにasakusa-jdbc.properties を作成します。
@@ -364,10 +368,12 @@ $ $ASAKUSA_HOME/batchapps/ex/bin/experimental.sh
 
 1. バッチアプリケーションのアプリケーションファイルを「$ASAKUSA_HOME/batchapps」配下に配置します。以下はバッチアプリケーションプロジェクト「abcapp」上でバッチコンパイルしたjarファイルを$HOME/workに配置した状態でアプリケーションをデプロイする例です。
 ```sh
-$ mv abcapp-batchapps-*.jar $ASAKUSA_HOME/batchapps
+$ cp abcapp-batchapps-*.jar $ASAKUSA_HOME/batchapps
 $ cd $ASAKUSA_HOME/batchapps
 $ jar -xf abcapp-batchapps-*.jar
 $ find . -name "*.sh" | xargs chmod u+x
+$ rm -f abcapp-batchapps-*.jar
+$ rm -fr META-INF
 ```
 
 2. アプリケーション共通ライブラリを配置します。バッチアプリケーションで使用する共通ライブラリ（Hadoopによって提供されているライブラリ以外のもの、例えばApache Commons Lang等）を使用している場合、jarファイルを $ASAKUSA_HOME/ext/lib ディレクトリに配置します。以下はApache Commons Langを配置する例です。
@@ -390,8 +396,10 @@ $ cp commons-lang-2.6.jar $ASAKUSA_HOME/ext/lib
 ```sh
 $ mv abcapp-batchapps-*.jar $ASAKUSA_HOME/batchapps
 $ cd $ASAKUSA_HOME/batchapps
-$ jar -xf batchapp-batchapps-*.jar
+$ jar -xf abcapp-batchapps-*.jar
 $ find . -name "*.sh" | xargs chmod u+x
+$ rm -f abcapp-batchapps-*.jar
+$ rm -fr META-INF
 ```
 
 2. $ASAKUSA_HOME/bulkloader/conf/[targetname]-jdbc.properties をコピーし、アプリケーションで使用するデータソース（target)に合わせたデータソース定義ファイルを作成します。以下はtarget「appdb」に対応するデータソース定義ファイルを作成する例です。
