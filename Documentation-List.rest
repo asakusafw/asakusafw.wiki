@@ -37,10 +37,7 @@ Documentation List
       * 開発/テストの流れ (DMDL, DSL, Testingへ)
       * デプロイメントの概要 (管理者ガイドへ)
 
-  * **管理者ガイド** (k)
-
-    * Deployment Guide @ wiki から抜粋
-
+  * 管理者ガイド
   * Maven Archetype
 
 * DSL (コンパイラつき)
@@ -72,10 +69,7 @@ Documentation List
 * Testing
 
   * スタートガイド
-  * **ユーザーガイド** (k)
-
-    * Application Development Guideから抜粋し、機能を網羅
-
+  * ユーザーガイド
   * **開発者ガイド** (ka)
 
     * 書きおろす
@@ -122,7 +116,7 @@ High
 ----
 
 #. DSL / ユーザーガイド (a)
-#. **Testing / ユーザーガイド (k)**
+#. Testing / ユーザーガイド (k)
 #. **Application / ユーザーガイド (k)**
 
 Normal
@@ -132,6 +126,7 @@ Normal
 #. DSL / ThunderGateとの連携
 #. Testing / ThunderGateとの連携
 #. **ThunderGate / スタートガイド (sk)**
+#. Appliction / 管理者ガイド (k)
 
 Back order
 ==========
@@ -142,8 +137,6 @@ Back order
 * Root / 対象プラットフォーム (k)
 
 * DSL / 開発者ガイド (a)
-
-* Appliction / 管理者ガイド (k)
 
 * Testing / 開発者ガイド (ka)
 
