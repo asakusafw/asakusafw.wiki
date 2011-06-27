@@ -232,10 +232,12 @@ In addition, when you do these steps, we recommend you to create a new project o
 
 1. Move sample application file to $ASAKUSA_HOME/batchapps directory.The following is a deployment example that deploys a jar file which you compiled from sample project "batchapp" on $HOME/work.
 ```sh
-$ mv batchapp-batchapps-*.jar $ASAKUSA_HOME/batchapps
+$ cp batchapp-batchapps-*.jar $ASAKUSA_HOME/batchapps
 $ cd $ASAKUSA_HOME/batchapps
 $ jar -xf batchapp-batchapps-*.jar
 $ find . -name "*.sh" | xargs chmod u+x
+$ rm -f batchapp-batchapps-*.jar
+$ rm -fr META-INF
 ```
 
 **NOTE:** Do not deploy wrong jar files.Deployment targets are named as "${artifactId}-**batchapps**-{version}.jar". They are jar files which have "**batchapps**" in their name after artifact ID.
@@ -250,10 +252,12 @@ For example, If you compiled for sample project "batchapp", You will have three 
 
 1. Move sample sapplication file to $ASAKUSA_HOME/batchapps directory.Do the same steps as you did for Hadoop client node with same files.
 ```sh
-$ mv batchapp-batchapps-*.jar $ASAKUSA_HOME/batchapps
+$ cp batchapp-batchapps-*.jar $ASAKUSA_HOME/batchapps
 $ cd $ASAKUSA_HOME/batchapps
 $ jar -xf batchapp-batchapps-*.jar
 $ find . -name "*.sh" | xargs chmod u+x
+$ rm -f batchapp-batchapps-*.jar
+$ rm -fr META-INF
 ```
 
 2. copy $ASAKUSA_HOME/bulkloader/conf/[targetname]-jdbc.properties as asakusa-jdbc.properties in the same directory.
@@ -364,10 +368,12 @@ Deploy batch applications built in development environment and test it.Basically
 
 1. Move batch application files to $ASAKUSA_HOME/batchapps.Following is the deployment example of jar files built on batch application project "abcapp" from $HOME/work.
 ```sh
-$ mv abcapp-batchapps-*.jar $ASAKUSA_HOME/batchapps
+$ cp abcapp-batchapps-*.jar $ASAKUSA_HOME/batchapps
 $ cd $ASAKUSA_HOME/batchapps
 $ jar -xf abcapp-batchapps-*.jar
 $ find . -name "*.sh" | xargs chmod u+x
+$ rm -f abcapp-batchapps-*.jar
+$ rm -fr META-INF
 ```
 
 2. Copy the application common library.If you use common libraries with batch applications that is not given by apache Hadoop, eg. Apache Commons Lang, copy the jar files into $ASAKUSA_HOME/ext/lib directory. Here is an example to copy the Apache Commons Lang.
@@ -388,10 +394,12 @@ For example, if you compiled sample project "abcapp", there are 3 files created 
 
 1. Move batch application files to $ASAKUSA_HOME/batchapps.Move the same files as you deployed to hadoop cluster by the same steps.
 ```sh
-$ mv abcapp-batchapps-*.jar $ASAKUSA_HOME/batchapps
+$ cp abcapp-batchapps-*.jar $ASAKUSA_HOME/batchapps
 $ cd $ASAKUSA_HOME/batchapps
-$ jar -xf batchapp-batchapps-*.jar
+$ jar -xf abcapp-batchapps-*.jar
 $ find . -name "*.sh" | xargs chmod u+x
+$ rm -f abcapp-batchapps-*.jar
+$ rm -fr META-INF
 ```
 
 2. Copy $ASAKUSA_HOME/bulkloader/conf/[targetname]-jdbc.properties and create a data source configuration file according to the data source (target).Following is an example of creating a data source configuration file according to the target, "appdb".
