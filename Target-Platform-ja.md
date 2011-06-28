@@ -9,8 +9,9 @@ Asakusa Frameworkの対応プラットフォームは以下の通りです。
 <tr><td>OS</td><td>CentOS</td><td>5.5</td></tr>
 <tr><td>DBMS</td><td>MySQL Server</td><td>5.1.53</td></tr>
 <tr><td>DBMS</td><td>MySQL JDBC Driver</td><td>5.1.13</td></tr>
-<tr><td>Java</td><td>Java SE</td><td>Java SE 6 Update 22</td></tr>
-<tr><td>Java</td><td>Hadoop</td><td>Cloudera CDH3 Beta4</td></tr>
+<tr><td>Java</td><td>Java SE</td><td>Java SE 6 Update 22 or Higher</td></tr>
+<tr><td>Java</td><td>Hadoop</td><td>Cloudera CDH3beta4 (Asakusa 0.1)</td></tr>
+<tr><td>Java</td><td>Hadoop</td><td>Cloudera CDH3u0 (Asakusa 0.2)</td></tr>
 </tbody>
 </table>
 
@@ -35,8 +36,7 @@ Asakusa Frameworkの対応プラットフォームは以下の通りです。
 <tbody>
 <tr><td>OS</td><td>Ubuntu Linux</td><td>10.10</td><td>*1</td></tr>
 <tr><td>OS</td><td>MacOS</td><td>10.6</td><td>*2</td></tr>
-<tr><td>DBMS</td><td>MySQL Server</td><td>5.1.56 / 5.5</td><td>5.0系ではモデルジェネレータが動作しません</td></tr>
-<tr><td>Java</td><td>Hadoop</td><td>Cloudera CDH3 Update0</td><td></td></tr>
+<tr><td>DBMS</td><td>MySQL Server</td><td>5.1.56 / 5.5</td><td>5.0系ではモデルジェネレータが動作しません(Asakusa 0.1)</td></tr>
 </tbody>
 </table>
 
