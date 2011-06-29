@@ -5,8 +5,8 @@ Welcome to the asakusafw wiki!
 * [Technical WhitePaper (PDF)](http://asakusafw.s3.amazonaws.com/documents/Whitepaper_014.pdf)
 
 ###Technical Guide
-* [Asakusa Framework 0.2 Documentation](http://asakusafw.s3.amazonaws.com/documents/0.2/release/ja/html/index.html) 
-* [Asakusa Framework 0.2 API Reference](http://asakusafw.s3.amazonaws.com/documents/0.2/release/api/index.html)
+* [Asakusa Framework 0.2 Documentation](http://asakusafw.s3.amazonaws.com/documents/0.2/release/ja/html/index.html) (	coming soon)
+* [Asakusa Framework 0.2 API Reference](http://asakusafw.s3.amazonaws.com/documents/0.2/release/api/index.html) (	coming soon)
 * [[Getting Started ja]] (for version 0.1)
 * [[Application Development Guide ja]]  (for version 0.1)
 * [[Deployment Guide ja]]  (for version 0.1)
