@@ -34,7 +34,7 @@ Asakusa Frameworkの対応プラットフォームは以下の通りです。
 <tr><th>種類</th><th>名称</th><th>バージョン</th><th>備考</th></tr>
 </thead>
 <tbody>
-<tr><td>OS</td><td>Ubuntu Linux</td><td>10.10</td><td>*1</td></tr>
+<tr><td>OS</td><td>Ubuntu Linux</td><td>10.10 / 11.04</td><td>*1</td></tr>
 <tr><td>OS</td><td>MacOS</td><td>10.6</td><td>*2</td></tr>
 <tr><td>DBMS</td><td>MySQL Server</td><td>5.1.56 / 5.5</td><td>5.0系ではモデルジェネレータが動作しません(Asakusa 0.1)</td></tr>
 </tbody>
