@@ -44,4 +44,5 @@ Welcome to the asakusafw wiki!
 
 #### 0.2 Stream Build
 * [Documents](http://asakusafw.s3.amazonaws.com/documents/0.2/develop/ja/html/index.html)
+  * [Documents (ePub)](http://asakusafw.s3.amazonaws.com/documents/0.2/develop/ja/epub/AsakusaFramework.epub)
 * [API Reference](http://ec2-175-41-241-89.ap-northeast-1.compute.amazonaws.com/jenkins/job/asakusafw-asakusafw-0.2-build-report/javadoc/)
