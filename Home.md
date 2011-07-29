@@ -6,6 +6,7 @@ Welcome to the asakusafw wiki!
 
 ###Technical Guide
 * [Asakusa Framework 0.2 Documentation](http://asakusafw.s3.amazonaws.com/documents/0.2/release/ja/html/index.html)
+  * [Asakusa Framework 0.2 Documentation (ePub)](http://asakusafw.s3.amazonaws.com/documents/0.2/release/ja/epub/AsakusaFramework.epub)
 * [Asakusa Framework 0.2 API Reference](http://asakusafw.s3.amazonaws.com/documents/0.2/release/api/index.html)
 * [[Getting Started ja]] (for version 0.1)
 * [[Application Development Guide ja]]  (for version 0.1)
