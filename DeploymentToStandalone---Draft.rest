@@ -1,0 +1,163 @@
+=======================================================
+StandaloneモードのHadoop環境へAsakusaをデプロイ - Draft
+=======================================================
+
+参考：Asakusa Framework 管理者ガイド
+
+http://asakusafw.s3.amazonaws.com/documents/0.2/release/ja/html/application/administrator-guide.html
+
+Hadoopのインストール
+====================
+1. HadoopのインストールRPMを以下のサイト [#]_ から取得します。
+
+..  [#] http://archive.cloudera.com/redhat/cdh/3u0/RPMS/noarch/hadoop-0.20-0.20.2+923.21-1.noarch.rpm
+
+2. rootユーザでrpmインストールを行います。
+
+::  
+
+    rpm -ivh hadoop-0.20-0.20.2+923.21-1.noarch.rpm
+
+3. /etc/hadoop/conf/mapred-site.xml を編集し、ローカルキャッシュサイズを100MBに変更します。
+
+::   
+    
+    <configuration>
+      <property>
+        <name>local.cache.size</name>
+        <value>104857600</value>
+      </property>
+    </configuration>
+
+Asakusaのインストール
+====================
+
+サーバの環境構築
+----------------
+* Asakusa管理用のOSユーザ(以下ASAKUSA_USER)を作成する。
+* **ASAKUSA_USERのホームディレクトリのパーミッションを755に設定する。**
+* MySQL Serverのインストールと動作確認を行う。
+* ASAKUSA_USERがlocalhostに対してパスフレーズ無しでsshの実行を可能とする。
+
+デプロイに使用するファイル
+==========================
+管理者ガイドの「デプロイに使用するファイル」を参照し、Asakusa Frameworkのインストールに使用するアーカイブを作成してください。
+
+Hadoopクラスタへのデプロイの場合と異なり、以下のファイルを使用します。
+
+3. asakusa-distribution-${version}-prod-cleaner.tar.gz
+    * Asakusa Frameworkが提供するクリーニングツールのデプロイに使用するアーカイブ
+4. asakusa-distribution-${version}-dev.tar.gz
+    * Asakusa Frameworkの開発環境のインストールに使用するアーカイブ
+
+Asakusa Frameworkのデプロイ
+===========================
+1. ASAKUSA_USERの~/.bash_profileに環境変数HADOOP_HOME, ASAKUSA_HOMEを追加します。
+
+* 以降の手順ではASAKUSA_HOMEに「$HOME/asakusa」を指定するものとします。
+
+::
+
+    export ASAKUSA_HOME=$HOME/asakusa
+    export HADOOP_HOME=/usr/lib/hadoop
+
+2. 1で追加した環境変数をシェルに反映します。
+
+::
+
+    $ source ~/.bash_profile
+
+3. ASAKUSA_HOMEディレクトリを作成し、ASAKUSA_HOME配下にHadoopクライアントノード用アーカイブ「asakusa-distribution-${version}-prod-dev.tar.gz」を展開します。展開後、ASAKUSA_HOME配下の*.shに実行権限を追加します。
+
+::
+
+    mkdir $ASAKUSA_HOME
+    mv asakusa-distribution-*-prod-dev.tar.gz $ASAKUSA_HOME
+    cd $ASAKUSA_HOME
+    tar -xzf asakusa-distribution-*-prod-dev.tar.gz
+    find $ASAKUSA_HOME -name "*.sh" | xargs chmod u+x
+
+4. $ASAKUSA_HOME/bulkloader/bin/bulkloader_hc_profile を$HOMEに移動します。
+
+::
+
+    mv $ASAKUSA_HOME/bulkloader/bin/.bulkloader_hc_profile $HOME
+
+
+5. $HOME/.bulkloader_hc_profileを編集し、以下の変数を環境に合わせて設定します。
+
+::
+
+    export ASAKUSA_HOME=$HOME/asakusa
+    export JAVA_HOME=/usr/java/default
+    export HADOOP_HOME=/usr/lib/hadoop
+
+6. $ASAKUSA_HOME/bulkloader/conf/bulkloader-conf-hc.propertiesを編集します。
+
+::
+
+    hdfs-protocol-host=file:///
+    hadoop-cluster.workingdir.use=true
+
+7. ThunderGate用ログ設定ファイルを編集します。$ASAKUSA_HOME/bulkloader/conf/log4j.xmlを編集し、任意のログディレクトリを指定します。
+
+* ログファイル名は「${logfile.basename}.log」のままとしてください。
+* 指定したログディレクトリが存在しない場合はディレクトリを作成しておいてください。ログディレクトリはASAKUSA_USERが書き込み可能である必要があります。
+
+8. $ASAKUSA_HOME/bulkloader/bin/.bulkloader_db_profile を$HOMEに移動します。
+
+::
+
+    mv $ASAKUSA_HOME/bulkloader/bin/.bulkloader_db_profile $HOME
+
+9. $HOME/.bulkloader_db_profileを編集し、以下の変数を環境に合わせて設定します。
+
+::
+
+    export ASAKUSA_HOME=$HOME/asakusa
+    export JAVA_HOME=/usr/java/default
+
+10. (10). $ASAKUSA_HOME/bulkloader/conf/bulkloader-conf-db.propertiesを編集し、以下のプロパティを環境に合わせて設定します。
+
+* 「hadoop-cluster.host」にlocalhostを指定します。
+* 「hadoop-cluster.user」にASAKUSA_USERの値を指定します。
+* 「import.tsv-create-dir」「export.tsv-create-dir」に任意のディレクトリパスを指定します。ディレクトリ作成時の注意点は後述の手順11を参照してください。
+* 「import.extractor-shell-name」「export.collector-shell-name」はHadoopクライアントノードの$ASAKUSA_HOMEを「$HOME/asakusa」以外に指定した場合のみ変更が必要です。extractor.sh/collector.shのパスを絶対パス、もしくは$HOMEからの相対パスで指定します。
+
+::
+
+    hadoop-cluster.host=localhost
+    hadoop-cluster.user=(ASAKUSA_USER)
+
+    import.tsv-create-dir=/var/tmp/asakusa/importer
+    import.extractor-shell-name=asakusa/bulkloader/bin/extractor.sh
+
+    export.tsv-create-dir=/var/tmp/asakusa/exporter
+    export.collector-shell-name=asakusa/bulkloader/bin/collector.sh
+
+10. (11). 手順10で「import.tsv-create-dir」,「export.tsv-create-dir」プロパティに指定したディレクトリを作成します。
+
+* これらのディレクトリのパーミッションはASAKUSA_USERとMySQL実行ユーザの両ユーザが読み込み、書き込み可能な権限を設定します。
+* この作業は必要に応じてrootで（もしくはsudoを使って）実施してください。
+
+::
+
+    mkdir -p -m 777 /var/tmp/asakusa/importer
+    mkdir -p -m 777 /var/tmp/asakusa/exporter
+    chown -R mysql:mysql /var/tmp/asakusa
+
+::
+
+アプリケーションのデプロイと動作確認
+====================================
+
+管理者ガイドの「サンプルアプリケーションのデプロイと動作確認」以降の手順と同様です。
+
+クリーニング対象
+================
+
+ローカルファイル用クリーニングツールを設定し、
+以下のディレクトリをクリーニングして下さい。
+
+* $HOME/target 配下 (数日間保持)
+* 上記の手順で設定したログディレクトリ (任意の期間)
