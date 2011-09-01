@@ -23,6 +23,9 @@ Welcome to the asakusafw wiki!
 ###Running on Amazon Web Services
 * [Asakusa-SDK AMI](https://github.com/asakusafw/asakusafw/wiki/Asakusa-SDK-AMI-ja)  (for version 0.1)
 
+###Event
+* [[Asakusa Source Code Reading]]
+
 ###SlideShare
 * [Asakusa Enterprise Batch Processing Framework for Hadoop](http://www.slideshare.net/okachimachi/asakusa-enterprise-batch-processing-framework-for-hadoop)
 * [Inside of Asakusa DSL](http://www.slideshare.net/ashigeru/inside-of-asakusa-dsl)
