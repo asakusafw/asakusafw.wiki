@@ -51,6 +51,7 @@ CentOS 5系でOSインストール時にMySQLを含めるよう指定した場�
 
 MySQLのインストールが完了したら、Asakusa Frameworkの開発に使用するMySQLユーザとデータベースを作成します。  
 後述するMavenアーキタイプから生成するアプリケーション開発用プロジェクトでは、デフォルトのデータベース名とユーザ名、パスワードはそれぞれ「asakusa」を使用します。
+
 ```sh
 $ mysql -u root
 > GRANT ALL PRIVILEGES ON *.* TO 'asakusa'@'localhost' IDENTIFIED BY 'asakusa' WITH GRANT OPTION;
@@ -105,6 +106,7 @@ export PATH
 ```
 
 設定した環境変数を適用します。
+
 ```sh
 $ source ~/.bash_profile
 ```
@@ -115,6 +117,7 @@ IDEをデスクトップから起動する場合は一旦ログアウトし、�
 ## Asakusa Frameworkのセットアップと実行
 ### アプリケーション開発用プロジェクト作成
 MavenのアーキタイプからAsakusa Frameworkアプリケーション開発用のプロジェクトを作成します。
+
 ```sh
 $ mvn archetype:generate -DarchetypeCatalog=http://asakusafw.s3.amazonaws.com/maven/archetype-catalog.xml
 ...
@@ -140,6 +143,7 @@ Y: : Yを入力
 ### 開発環境用のAsakusa Frameworkをインストール
 アーキタイプから作成したプロジェクトに含まれるAsakusa Frameworkをインストールします。  
 正常にインストールされると、Mavenの「BUILD SUCCESS」のログが出力されます。
+
 ```sh
 $ cd batchapp
 $ mvn assembly:single antrun:run
@@ -154,6 +158,7 @@ $ mvn assembly:single antrun:run
 アーキタイプから作成したプロジェクトに含まれるサンプルアプリケーションを実行します。  
 正常にサンプルアプリケーションが実行されると、Junitのテストが3件成功し、  
 Mavenの「BUILD SUCCESS」のログが出力されます。
+
 ```sh
 $ mvn clean test
 ...
@@ -167,12 +172,14 @@ Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
 ### Eclipse用のプロジェクト定義ファイル作成
 IDEにEclipseを使う場合は、Mavenからeclipse用の  
 定義ファイルを生成した上で、EclipseからプロジェクトをImportします。
+
 ```sh
 $ mvn eclipse:eclipse
 ```
 
 Eclipseを新規に用意する場合は、Eclipseにクラスパス変数M2_REPOを設定してください。  
 Eclipseのワークスペースが $HOME/workspace にある場合は以下のように実行します。
+
 ```sh
 $ mvn -Declipse.workspace=$HOME/workspace eclipse:add-maven-repo
 ```
