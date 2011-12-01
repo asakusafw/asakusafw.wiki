@@ -6,12 +6,12 @@ Asakusa Frameworkの対応プラットフォームは以下の通りです。
 <tr><th>種類</th><th>名称</th><th>バージョン</th></tr>
 </thead>
 <tbody>
-<tr><td>OS</td><td>CentOS</td><td>5.5</td></tr>
-<tr><td>DBMS</td><td>MySQL Server</td><td>5.1.53</td></tr>
-<tr><td>DBMS</td><td>MySQL JDBC Driver</td><td>5.1.13</td></tr>
-<tr><td>Java</td><td>Java SE</td><td>Java SE 6 Update 22 or Higher</td></tr>
-<tr><td>Java</td><td>Hadoop</td><td>Cloudera CDH3beta4 (Asakusa 0.1)</td></tr>
-<tr><td>Java</td><td>Hadoop</td><td>Cloudera CDH3u0 (Asakusa 0.2)</td></tr>
+<tr><td>OS</td><td>CentOS</td><td>5.5 以上</td></tr>
+<tr><td>DBMS</td><td>MySQL Server</td><td>5.1.53 以上</td></tr>
+<tr><td>DBMS</td><td>MySQL JDBC Driver</td><td>5.1.13 以上</td></tr>
+<tr><td>Java</td><td>Java SE</td><td>Java SE 6 Update 22 以上</td></tr>
+<tr><td>Java</td><td>Hadoop</td><td>Cloudera CDH3 beta4 (Asakusa 0.1)</td></tr>
+<tr><td>Java</td><td>Hadoop</td><td>Cloudera CDH3 u0以上 (Asakusa 0.2)</td></tr>
 </tbody>
 </table>
 
